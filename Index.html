@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>搵食日誌 v4.5 374h版 T=工作2026 v2.0 AV uber加藍字App M欄版</title><link id="manifestLink" rel="manifest" href=""><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2962/2962160.png"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#0a0a0a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK",sans-serif;max-width:580px;margin:0 auto;padding:10px 12px 90px}.top{display:flex;gap:12px;margin:10px 0;align-items:stretch}.date-card{background:#151515;border:2.5px solid #facc15;border-radius:22px;height:132px;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;padding:12px 10px 10px;flex:0.6;gap:4px}.date-card select{width:100%;height:32px}.write-status{text-align:center;line-height:1.35;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden}.write-status.saving{border:1px solid #facc15;animation:wsBlink 0.8s infinite}.write-status.saving .ws1{animation:wsMarquee 1s infinite}@keyframes wsBlink{0%,100%{box-shadow:0 0 0 rgba(250,204,21,0)}50%{box-shadow:0 0 12px rgba(250,204,21,0.9)}}.card.saving{border-color:#facc15 !important;animation:cardMarquee 0.8s infinite !important;box-shadow:0 0 12px rgba(250,204,21,0.9) !important}button[id^="tunnelBtn-"].saving{animation:cardMarquee 0.8s infinite !important;box-shadow:0 0 12px rgba(250,204,21,0.9) !important}@keyframes cardMarquee{0%{transform:scale(1);opacity:0.7}50%{transform:scale(1.03);opacity:1}100%{transform:scale(1);opacity:0.7}}@keyframes wsMarquee{0%{transform:translateX(-4px);opacity:0.6}50%{transform:translateX(4px);opacity:1}100%{transform:translateX(-4px);opacity:0.6}}.write-status .ws1{font-size:14px;font-weight:900;color:#facc15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.write-status .ws2{font-size:12px;color:#888}.date-card select{all:unset;width:100%;font-size:14px;color:#facc15;font-weight:800}.total-box{background:#151515;border:2.5px solid #facc15;border-radius:22px;height:132px;flex:1.4;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 14px}.total-box b{color:#00ff88;font-size:21px;font-weight:800}.sec-title{margin:16px 4px 8px;color:#facc15;font-size:12px;font-weight:800;border-left:3px solid #facc15;padding-left:8px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid-6{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}.card{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:16px;min-height:82px;padding:6px 4px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}.card.active{border:2px solid #facc15;background:#2a2a1a}.card.empty{background:transparent;border:1px dashed #222;pointer-events:none}.card.no-click{pointer-events:none}.quick-bar{display:grid;grid-template-columns:62px 62px 62px 62px 62px;gap:10px;margin:14px 0 6px;justify-content:start}.q{background:#2a2a2e;border:1px solid #3a3a3e;border-radius:14px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:#facc15}.q small{font-size:10px;color:#888}.q b{font-size:18px}.q.big{background:#fde68a;color:#000;border:none}.q.empty{background:transparent;border:1px dashed #222;pointer-events:none}.q.au-red{background:#ff3b30;color:#fff;border:none}.q.au-red small,.q.au-red b{color:#fff}.bottom{display:none;flex-direction:column;gap:8px;position:absolute;z-index:50;background:#0a0a0a;border:2px solid #facc15;border-radius:16px;padding:10px;width:min(92vw,360px);height:auto;max-height:none;overflow:visible;box-sizing:border-box;box-shadow:0 10px 25px rgba(0,0,0,0.9);}
+.bottom #selectedTagDisplay{height:70px;min-height:70px;font-size:14px;border-radius:14px;display:flex;align-items:center;justify-content:center;}
+.bottom #amount{height:70px;min-height:70px;font-size:16px;border-radius:14px;text-align:center;}
+.bottom #sendBtn{height:70px;min-height:70px;font-size:18px;border-radius:14px;font-weight:900;width:100%;} .bottom.fixed{display:none;}.tag-box{background:#1c1c1e;border:2px solid #facc15;border-radius:16px;height:40px;display:flex;align-items:center;justify-content:center;color:#facc15;font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}.amt-box{background:#000;border:2px solid #facc15;border-radius:16px;height:40px;display:flex;align-items:center;padding:0 14px}.amt-box input{all:unset;width:100%;height:100%;font-size:19px;color:#fff;text-align:center}.amt-box input:disabled{color:#888}.btn{background:#facc15;color:#000;border:none;border-radius:16px;height:40px;font-size:18px;font-weight:800;z-index:31}.btn:disabled{background:#555;color:#999}.list{margin-top:10px}.triple-list{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.triple-col{background:#111;border:1px solid #222;border-radius:14px;padding:8px 8px;min-height:80px}.col-title{color:#facc15;font-size:11px;font-weight:800;text-align:center;margin-bottom:6px;border-bottom:1px solid #222;padding-bottom:4px}.row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #1e1e1e;font-size:12px}.bottom #btnSend, .bottom .btn{height:70px!important;min-height:70px!important;font-size:20px!important;border-radius:14px!important;font-weight:900!important;width:100%!important;background:#facc15!important;color:#000!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+.bottom .tag-box{height:70px!important;min-height:70px!important;}
+.bottom .amt-box{height:70px!important;min-height:70px!important;}
+
+/* 370: Update 鎖 + 白色框 */
+#updateLock{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9998;display:none;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;text-align:center;padding:20px}
+#updateBox{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
+#updateBox .ubox{background:#fff;color:#111;border-radius:16px;padding:20px 18px;width:100%;max-width:340px;text-align:center}
+#updateBox .ubox h3{font-size:18px;margin-bottom:10px}
+#updateBox .ubox p{font-size:16px;line-height:1.6;margin-bottom:14px;white-space:pre-line}
+#updateBox .ubox button{width:100%;height:48px;border-radius:12px;border:none;font-weight:900;font-size:17px;cursor:pointer}
+#updateBox .ubox .u-yes{background:#7c3aed;color:#fff}
+#updateBox .ubox .u-no{background:#e5e5e5;color:#111;margin-top:8px}
+#updateBox .ubox .u-ok{background:#111;color:#fff}
+</style></head><body><div class="top"><div class="date-card"><div style="flex:2;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;"><select id="date" onchange="load()" style="width:100%;min-height:0;display:block;font-size:16px;text-align:center;text-align-last:center;"></select></div><div id="lastInputVal" style="flex:1;width:100%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#facc15;min-height:0;"></div></div><div class="total-box"><div style="display:flex; flex-direction:column; align-items:flex-start; justify-content:center; flex:0 0 auto;"><small style="color:#888; font-size:10px">實收營業額</small><b id="total">$0.00</b><small id="deductInfo" style="font-size:10px; color:#ff5555; margin-top:2px;"></small><b id="valBlueSum" style="color:#38bdf8; font-size:18px; font-weight:800; margin-top:2px;">$0.00</b></div><div style="display:flex; flex-direction:column; justify-content:center; gap:6px; font-size:16px; text-align:left; margin-left:8px; border-left:1px solid #333; padding-left:8px;white-space:nowrap;"><div>周: <span id="valD" style="color:#facc15; font-weight:800;">$0</span></div><div>月: <span id="valE" style="color:#38bdf8; font-weight:800;">$0</span></div><div>淨: <span id="valF" style="color:#00ff88; font-weight:800;">$0</span></div></div></div></div><div class="quick-bar"><div class="q"><small>P</small><b id="vP">0</b></div><div class="q"><small>Q</small><b id="vQ">0</b></div><div class="q"><small>R</small><b id="vR">0</b></div><div class="q big"><small>S=P+R</small><b id="vS">0</b></div><div class="q au-red"><small>T</small><b id="vT">-</b></div></div><div style="border:2px solid #facc15;border-radius:16px;background:#151515;padding:10px 14px;margin:6px 0;display:flex;flex-direction:row;gap:14px;box-sizing:border-box;"><div style="flex:1;display:flex;flex-direction:column;gap:4px;"><div id="bb-uberYellow" style="color:#facc15;font-weight:800;font-size:18px;line-height:1.2;">$0.00</div><div id="bb-uber" style="color:#38bdf8;font-weight:800;font-size:18px;line-height:1.2;">$0.00</div><div id="bb-octopus" style="color:#38bdf8;font-weight:800;font-size:18px;line-height:1.2;">$0.00</div><div id="bb-alipay" style="color:#38bdf8;font-weight:800;font-size:18px;line-height:1.2;">$0.00</div></div><div style="flex:1;display:flex;flex-direction:column;gap:4px;"><div id="bb-mobileOct" style="color:#38bdf8;font-weight:800;font-size:18px;line-height:1.2;">$0.00</div><div id="bb-octWallet" style="color:#38bdf8;font-weight:800;font-size:18px;line-height:1.2;">$0.00</div><div id="bb-octCard" style="color:#38bdf8;font-weight:800;font-size:18px;line-height:1.2;">$0.00</div><div id="bb-hsbc" style="color:#38bdf8;font-weight:800;font-size:18px;line-height:1.2;">$0.00</div></div><div class="card" id="c-Update" onclick="onUpdateClick()" style="background:#7c3aed;border:2px solid #a78bfa;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;"><div class="name" style="color:#fff;font-weight:900;font-size:15px;">upload</div><div class="amt" id="a-Update" style="color:#fff;font-weight:800;font-size:12px;margin-top:6px;">…</div></div></div><div class="sec-title">入帳</div><div class="grid" id="gridIncome"></div><div class="sec-title">支出</div><div class="grid" id="gridExpense"></div><div class="sec-title">氣錢 / 公里 / 氣站</div><div class="grid-6" id="grid6"></div><div class="bottom" id="bottomBar"><div class="tag-box" id="selectedTagDisplay">未選</div><div id="tunnelBox" style="display:none;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;"></div><div id="topupBox" style="display:none;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;"></div><div id="transferBox" style="display:none;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;"></div><div id="incomeBox" style="display:none;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;"><div class="grid" id="gridIncomeInner" style="grid-template-columns:repeat(6,1fr);"></div></div><div id="uberBox" style="display:none;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;"><div class="grid" id="gridUber" style="grid-template-columns:1fr 1fr 1fr;"></div></div><div id="collectBox" style="display:none;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;"><div class="grid" id="gridCollect" style="grid-template-columns:1fr;"></div></div><div id="bankBox" style="display:none;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;"><div class="grid" id="gridBank" style="grid-template-columns:1fr 1fr;"></div></div><div id="epayBox" style="display:none;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;"><div class="grid" id="gridEpay" style="grid-template-columns:repeat(6,1fr);"></div></div><div id="yitongBox" style="display:none;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;"><div class="grid" id="gridYitong" style="grid-template-columns:1fr 1fr;"></div></div><div id="parkBox" style="display:none;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;"><div class="grid" id="gridPark" style="grid-template-columns:1fr 1fr;"></div></div><div class="amt-box" id="amtBox"><input id="amount" type="number" inputmode="decimal" placeholder="金額 / 次數"></div><div class="amt-box" id="amtBox2" style="display:none;"><input id="amount2" type="number" inputmode="decimal" placeholder="uber"></div><button class="btn" id="btnSend" onclick="doAdd()">傳送</button></div><div class="list" id="list"></div><script>
+(function(){
+  try{
+    const manifest={name:"搵食日誌",short_name:"搵食日誌",display:"standalone",background_color:"#0a0a0a",theme_color:"#0a0a0a",start_url:"./",icons:[{src:"https://cdn-icons-png.flaticon.com/512/2962/2962160.png",sizes:"512x512",type:"image/png"}]};
+    document.getElementById('manifestLink').href='data:application/json,'+encodeURIComponent(JSON.stringify(manifest));
+  }catch(e){ console.log('manifest err', e); }
+})();
+const BASE="https://script.google.com/macros/s/AKfycbyUjXlI8ZNg1jeWH6zVWlPcrPqePqWRqL9NemXsEy47fasiqDPOXfJ-7y708d4ASXic/exec";
+
+const INCOME_ORDER=[null,"收入","隧道","過戶"];
+const INCOME=["現金","八達通","支付寶","取消有責","Wonderpay","Soepay/Dash","滴滴","的神","FPS","其他","uber","uber現金","uber八達通","uber支付寶"];
+const INCOME_INNER=["現金","八達通","支付寶","uber","uber其他付款","Wonderpay","Soepay/Dash","FPS","滴滴","的神","其他"];
+const DISPLAY_NAME_MAP={"Wonderpay":"Wonder<br>pay","Soepay/Dash":"Soepay<br>Dash","uber其他付款":"uber<br>其他付款","八達通":"商用<br>八達通","泊車---HKeMeter":"HKeMeter","泊車---卡":"八達通車內卡","泊車---手機八達通":"手機八達通","手機八達通---使用":"手機八達通","支付寶---使用":"支付寶","八達通卡---使用":"八達通車內卡","八達通錢包---使用":"八達通錢包","HSBC---支出":"HSBC支出","apps支出":"APP支出"}; /*374h*/
+function getDisplayName(p){ return DISPLAY_NAME_MAP[p] || p; }
+
+const UBER_B_ONLY=["uber","取消有責"];
+
+const MULTIPLIER_CARDS=["5.1","5.3","5.4"];
+const MULTIPLIER_VAL={"5.1":5.1,"5.3":5.3,"5.4":5.4};
+function getDisplayAmount(p, counts){
+  if(!p) return 0;
+  let total = 0;
+  let candidates = [p, p.replace(/---/g,""), p.replace(/--/g,"")];
+  if(p.includes("八達通卡")){ candidates.push("八達通卡---使用","八達通卡使用"); }
+  if(p.includes("八達通錢包")){ candidates.push("八達通錢包---使用","八達通錢包使用"); }
+  let seen = new Set();
+  candidates.forEach(k=>{
+    if(!k || seen.has(k)) return;
+    seen.add(k);
+    if(counts[k]!=null) total += Number(counts[k]||0);
+  });
+  return total;
+}
+function calcTurnover(counts){
+  let ex = {"uber八達通":1,"uber現金":1,"uber支付寶":1};
+  let pays = ["現金","八達通","支付寶","uber","Wonderpay","Soepay/Dash","FPS","滴滴","的神","其他"];
+  let t = 0;
+  pays.forEach(function(p){ if(!ex[p]) t += Number((counts||{})[p]||0); });
+  return t;
+}
+
+
+
+
+
+
+
+
+const UBER_B_START=11;
+const UBER_B_END=110;
+const TUNNEL_ORDER=["uber通行費","普通隧道","機場停車場"]; const TUNNEL_GROUPS={"uber通行費":["uber雙旦","uber25蚊過海","uber25蚊過九龍","uber8蚊","uber20蚊","uber28蚊"],"普通隧道":["25蚊過海","25蚊過九龍","8蚊","20蚊","28蚊"],"機場停車場":["uber16蚊停車場","16蚊停車場"]};const TUNNEL=TUNNEL_ORDER.filter(x=>x);
+// 372a: 隧道版面得1粒掣, TUNNEL_MAIN_GROUPS = 3個分類, 撳隧道先出第一層
+const TUNNEL_MAIN_GROUPS=TUNNEL_ORDER.slice(); const TUNNEL_ALL=Object.values(TUNNEL_GROUPS).flat();const EXPENSE_ORDER=["電子支付","泊車","銀行","增值","易通行---車租",null,null,"收藏"];const YITONG_ORDER=["易通行交欠款","租金","代付","扣租","交租"];const PARK_ORDER=["泊車---HKeMeter","泊車---卡","泊車---手機八達通","抄牌"];const COLLECT_ORDER=["手機八達通---增值","支付寶---增值","八達通卡---增值","八達通錢包---增值","八達通使用"];const BANK_ORDER=["HSBC---收入","HSBC---支出","東亞","星展","MPF"];const EPAY_ORDER=["手機八達通---使用","支付寶---使用","八達通卡---使用","八達通錢包---使用","HSBC---支出","apps支出"];const EXPENSE=EXPENSE_ORDER.filter(x=>x&&x!=="易通行---車租"&&x!=="泊車"&&x!=="收藏"&&x!=="銀行"&&x!=="電子支付").concat(YITONG_ORDER).concat(PARK_ORDER).concat(COLLECT_ORDER).concat(BANK_ORDER).concat(EPAY_ORDER.filter(x=>x!=="HSBC---支出"));const GAS=["總公里","氣錢","升"];let selected="",lastPickedId="",isSending=false;window._grossTotal=0; window._counts={}; window._gasBuf={};window._yesterdayT=null; window._yesterdayD=0; window._todayD=0; window._yesterdayE=0; window._todayE=0; window._yesterdayF=0; window._todayF=0; window._yesterdayRent=0; window._todayAW=0; window._rentAutoSent=''; window._yesterdayLoaded=false; window._todayS=0; window._todayYiTongXing=0; window._todayT=0;window._shouldSaveT=false;
+function hkDate(o=0){let hk=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Hong_Kong"}));hk.setDate(hk.getDate()-o);return hk;}
+function initDate(){let s=document.getElementById("date");for(let i=0;i<35;i++){let d=hkDate(i);let val=String(d.getFullYear()).slice(-2)+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');let o=document.createElement("option");o.value=val;o.textContent=String(d.getDate()).padStart(2,'0')+"/"+String(d.getMonth()+1).padStart(2,'0')+"/"+d.getFullYear();s.appendChild(o);}s.selectedIndex=0;}
+function fmt(p,v){let n=Number(v||0);if(Math.abs(n)<0.005)n=0;if(p==="氣錢")return"$"+n.toFixed(2);if(p==="總公里")return n.toFixed(1)+"km";if(p==="升")return n.toFixed(2)+"L";if(p==="抄牌"||TUNNEL_ALL.includes(p))return n.toString();return"$"+n.toFixed(2);}
+// 262統一藍字表 - 以後加藍字淨係改呢度
+const BLUE_CFG={
+"uber":{id:"a-uber-app",col:12,mApp:true},
+"八達通":{id:"a-octopus-app",col:8},
+"支付寶":{id:"a-alipay-app",col:10},
+"Wonderpay":{id:"a-wonderpay-app",col:15},
+"滴滴":{id:"a-didi-app",col:18},
+"的神":{id:"a-dishen-app",col:21},
+"FPS":{id:"a-fps-app",col:71},
+"手機八達通---使用":{id:"a-mobileOct-app",col:72},
+"支付寶---使用":{id:"a-alipayUse-app",col:10},
+"八達通錢包---使用":{id:"a-octWallet-app",col:73},
+"八達通卡---使用":{id:"a-octCard-app",col:74},
+  "八達通使用":{id:"a-octUse-app",col:8}, // 372d: 藍字讀上面八達通藍色字, 一樣
+"交租":{id:"a-jiaozu-app",col:49},
+"易通行交欠款":{id:"a-yitongxing-app",col:47}
+};
+function initGrid(){let h="";INCOME_ORDER.forEach(p=>{if(p==="隧道"){h+="<div class=\"card\" id=\"c-隧道\" onclick=\"pick('隧道')\"><div class=\"name\" style=\"font-weight:800;font-size:16px;\">隧道</div></div>";}else if(p==="過戶"){h+="<div class=\"card\" id=\"c-過戶\" onclick=\"pick('過戶')\"><div class=\"name\">過戶</div></div>";}else if(p===""){h+="<div class=\"card empty\"></div>";}else if(p===null){h+="<div class=\"card\" id=\"c-b2rank\"><div class=\"name\" style=\"font-size:10px;color:#666\"></div><div class=\"amt\" id=\"a-b2rank\" style=\"color:#facc15;font-weight:800;line-height:1.2;word-break:break-word\"></div></div>";}else{
+let isCancel=(p==="uber其他付款"||p==="收入");
+let disp=(p==="uber其他付款"?"uber":getDisplayName(p));
+if(isCancel){h+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\"><div class=\"name\">"+disp+"</div></div>";}
+else{
+let initText="$0.00";let b=BLUE_CFG[p];let blueInit=(p==="易通行交欠款"||p==="交租"?"…":"$0.00");
+if(b){h+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\"><div class=\"name\">"+disp+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:16px;margin-top:2px;line-height:1.1\">"+initText+"</div><div class=\"amt2\" id=\""+b.id+"\" style=\"color:#38bdf8;font-weight:800;font-size:16px;margin-top:2px;line-height:1.1\">"+blueInit+"</div></div>";}
+else{h+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\"><div class=\"name\">"+disp+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:20px;margin-top:6px\">"+initText+"</div></div>";}
+}}});document.getElementById("gridIncome").innerHTML=h;let h3="";EXPENSE_ORDER.forEach(p=>{if(["易通行---車租","泊車","增值","收藏","銀行","電子支付"].includes(p)){h3+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\"><div class=\"name\">"+getDisplayName(p).replace(/---/g,"<br>")+"</div></div>";}else if(p===null)h3+="<div class=\"card empty\"></div>";else if(MULTIPLIER_CARDS.includes(p)){h3+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\"><div class=\"name\">"+getDisplayName(p)+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:20px;margin-top:6px\"></div></div>";}else if(["東亞","星展","MPF"].includes(p)){let disp2=getDisplayName(p).replace(/---/g,"<br>");h3+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\"><div class=\"name\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:12px;margin-top:2px;line-height:1.1;white-space:nowrap\">---</div><div class=\"amt2\" id=\"a-"+p+"-diff\" style=\"color:#38bdf8;font-weight:800;font-size:12px;margin-top:2px;line-height:1.1;white-space:nowrap\">---</div></div>";}else{let initText=(p==="易通行交欠款"?"…":"$0.00");let b=BLUE_CFG[p];let disp2=getDisplayName(p).replace(/---/g,"<br>");if(b){h3+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\"><div class=\"name\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:16px;margin-top:2px;line-height:1.1\">"+initText+"</div><div class=\"amt2\" id=\""+b.id+"\" style=\"color:#38bdf8;font-weight:800;font-size:16px;margin-top:2px;line-height:1.1\">$0.00</div></div>";}else{h3+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\"><div class=\"name\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:20px;margin-top:6px\">$0.00</div></div>";}}});document.getElementById("gridExpense").innerHTML=h3;let hc="";COLLECT_ORDER.forEach(p=>{let b=BLUE_CFG[p];let disp2=getDisplayName(p).replace(/---/g,"");let cs="height:70px;min-height:70px;border:2px solid #facc15;border-radius:14px;padding:2px 4px;box-sizing:border-box;";if(b){hc+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div><div class=\"amt2\" id=\""+b.id+"\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div></div>";}else{hc+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div></div>";}});document.getElementById("gridCollect").innerHTML=hc;let hu="";["uber現金","uber八達通","uber支付寶","取消有責"].forEach(p=>{let b=BLUE_CFG[p];let disp2={"uber":"uber","uber現金":"現金","uber八達通":"八達通","uber支付寶":"支付寶","取消有責":"取消有責任"}[p];let cs="height:70px;min-height:70px;border:2px solid #facc15;border-radius:14px;padding:2px 4px;box-sizing:border-box;"+((p==="uber"||p==="取消有責")?"grid-column:span 3;":"");hu+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div>"+(p==="取消有責"?"":"<div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>")+(b?"<div class=\"amt2\" id=\""+b.id+"\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>":"")+"</div>";});document.getElementById("gridUber").innerHTML=hu;let hi="";INCOME_INNER.forEach((p,i)=>{let b=BLUE_CFG[p];let disp2=getDisplayName(p);let span=((i===3||i===4)?3:2);let cs="height:70px;min-height:70px;border:2px solid #facc15;border-radius:14px;padding:2px 4px;box-sizing:border-box;grid-column:span "+span+";";hi+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div>"+(p==="uber"?"<div class=\"amt\" id=\"a-uber\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div><div class=\"amt2\" id=\"a-uber-app\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>":p==="uber其他付款"?"":"<div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>")+((b&&p!=="uber")?"<div class=\"amt2\" id=\""+b.id+"\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>":"")+"</div>";});document.getElementById("gridIncomeInner").innerHTML=hi;let hb="";BANK_ORDER.forEach(p=>{let disp2=getDisplayName(p).replace(/---/g,"");let cs="height:70px;min-height:70px;border:2px solid #facc15;border-radius:14px;padding:2px 4px;box-sizing:border-box;"+(["東亞","星展","MPF"].includes(p)?"grid-column:span 2;":"");if(["東亞","星展","MPF"].includes(p)){hb+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1;white-space:nowrap\">---</div><div class=\"amt2\" id=\"a-"+p+"-diff\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1;white-space:nowrap\">---</div></div>";}else{hb+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>"+(p==="HSBC---支出"?"<div class=\"amt2\" id=\"a-hsbcBank-app\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>":"")+"</div>";}});document.getElementById("gridBank").innerHTML=hb;let he="";EPAY_ORDER.forEach(p=>{let b=BLUE_CFG[p];let disp2=getDisplayName(p).replace(/---/g,"");let cs="height:70px;min-height:70px;border:2px solid #facc15;border-radius:14px;padding:2px 4px;box-sizing:border-box;grid-column:span 3;";let cid=(p==="HSBC---支出"?"c2-"+p:"c-"+p);let aid=(p==="HSBC---支出"?"a2-"+p:"a-"+p);if(b){he+="<div class=\"card\" id=\""+cid+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div><div class=\"amt\" id=\""+aid+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div><div class=\"amt2\" id=\""+b.id+"\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div></div>";}else{he+="<div class=\"card\" id=\""+cid+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div><div class=\"amt\" id=\""+aid+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>"+(p==="HSBC---支出"?"<div class=\"amt2\" id=\"a-hsbcEpay-app\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>":"")+"</div>";}});["5.1","5.3","5.4"].forEach(k=>{he+="<div class=\"card\" id=\"c-"+k+"\" onclick=\"pick('"+k+"')\" style=\"height:70px;min-height:70px;border:2px solid #facc15;border-radius:14px;padding:2px 4px;box-sizing:border-box;grid-column:span 2;\"><div class=\"name\" style=\"font-size:18px;line-height:1.1;\">"+k+"</div></div>";});document.getElementById("gridEpay").innerHTML=he;let hy="";YITONG_ORDER.forEach(p=>{let b=BLUE_CFG[p];let disp2=getDisplayName(p).replace(/---/g,"");let cs="height:70px;min-height:70px;border:2px solid #facc15;border-radius:14px;padding:2px 4px;box-sizing:border-box;"+(["代付","扣租"].includes(p)?"":"grid-column:span 2;");let initText=(p==="易通行交欠款"?"…":"$0.00");if(b){hy+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">"+initText+"</div><div class=\"amt2\" id=\""+b.id+"\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div></div>";}else{hy+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">"+initText+"</div></div>";}});document.getElementById("gridYitong").innerHTML=hy;let hp="";PARK_ORDER.forEach(p=>{let b=BLUE_CFG[p];let _pm={"泊車---HKeMeter":"a-parkHke-app","泊車---卡":"a-parkCard-app","泊車---手機八達通":"a-parkMob-app"}[p];let disp2=getDisplayName(p).replace(/---/g,"");let cs="height:70px;min-height:70px;border:2px solid #facc15;border-radius:14px;padding:2px 4px;box-sizing:border-box;";if(b){hp+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div><div class=\"amt2\" id=\""+b.id+"\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div></div>";}else{hp+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\" style=\""+cs+"\"><div class=\"name\" style=\"font-size:15px;line-height:1.1;\">"+disp2+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>"+(_pm?"<div class=\"amt2\" id=\""+_pm+"\" style=\"color:#38bdf8;font-weight:800;font-size:14px;margin-top:1px;line-height:1.1\">$0.00</div>":"")+"</div>";}});document.getElementById("gridPark").innerHTML=hp;let h6="";GAS.forEach(p=>{h6+="<div class=\"card\" id=\"c-"+p+"\" onclick=\"pick('"+p+"')\"><div class=\"name\">"+getDisplayName(p)+"</div><div class=\"amt\" id=\"a-"+p+"\" style=\"color:#facc15;font-weight:800;font-size:16px;margin-top:6px\">$0.00</div></div>";});h6+="<div class=\"card no-click\"><div class=\"name\" style=\"font-size:10px;color:#aaa\">$ / km</div><div class=\"amt\" id=\"a-calc1\" style=\"color:#7dd3fc;font-weight:800;font-size:16px\">-</div></div><div class=\"card no-click\"><div class=\"name\" style=\"font-size:10px;color:#aaa\">km / L</div><div class=\"amt\" id=\"a-calc2\" style=\"color:#7dd3fc;font-weight:800;font-size:16px\">-</div></div>";document.getElementById("grid6").innerHTML=h6;}
+
+// 360: Update 掣：撳 -> 問 yes/no -> 鎖住 -> 讀合併database今日總和 -> 寫去工作2026今日欄目 -> 讀返驗證 -> 白色框話成功/失敗
+function showUpdateBox(title, msg, mode){
+  var b=document.getElementById("updateBox");
+  document.getElementById("updateBoxTitle").textContent=title;
+  document.getElementById("updateBoxMsg").textContent=msg;
+  var y=document.getElementById("updateBoxYes"), n=document.getElementById("updateBoxNo"), o=document.getElementById("updateBoxOk");
+  if(mode==="confirm"){ y.style.display="block"; n.style.display="block"; o.style.display="none"; }
+  else { y.style.display="none"; n.style.display="none"; o.style.display="block"; }
+  b.style.display="flex";
+}
+function hideUpdateBox(){ document.getElementById("updateBox").style.display="none"; }
+function setUpdateLock(on){
+  window._updateLocked=!!on;
+  var lk=document.getElementById("updateLock");
+  if(lk) lk.style.display=on?"flex":"none";
+  try{
+    var b=document.getElementById("btnSend"); if(b) b.disabled=on;
+    var amtEl=document.getElementById("amount"); if(amtEl) amtEl.disabled=on;
+    document.querySelectorAll(".card").forEach(function(c){
+      if(c.id==="c-Update"){ return; }
+      if(c.classList.contains("no-click")||c.classList.contains("empty")){ c.style.pointerEvents="none"; return; }
+      c.style.pointerEvents=on?"none":"auto";
+      c.style.opacity=on?"0.5":"1";
+    });
+  }catch(e){}
+}
+function refreshUpdateTime(){try{var d=document.getElementById("date")?document.getElementById("date").value:"";var el=document.getElementById("a-Update");if(!el) return;var t="";var dirty="";try{t=localStorage.getItem("updateTime_"+d)||"";dirty=localStorage.getItem("updateDirty_"+d)||"";}catch(e){}el.textContent=t||"…";var btn=document.getElementById("c-Update");if(btn)btn.style.background=dirty?"#dc2626":"#7c3aed";}catch(e){}}
+function markUploadDirty(d){try{if(!d)d=document.getElementById("date")?document.getElementById("date").value:"";if(d)localStorage.setItem("updateDirty_"+d,"1");}catch(e){}try{refreshUpdateTime();}catch(e){}}
+(function(){var _f=window.fetch;window.fetch=function(u,o){try{if(o&&o.body&&String(o.body).indexOf('"action":"add"')>=0){var j=JSON.parse(o.body);markUploadDirty(j.date);}}catch(e){}return _f.apply(this,arguments);};})();
+function onUpdateClick(){
+  if(window._updateLocked) return;
+  if(isSending) return;
+  var d=(document.getElementById("date")?document.getElementById("date").value:"");
+  showUpdateBox("Update", "日期 "+d+"\n讀取合併database今日總和，\n寫入工作2026今日欄目，連 PQRST 一齊寫？\n搵到嗰啲先寫，搵唔到就跳過唔寫。", "confirm");
+}
+function onUpdateNo(){ hideUpdateBox(); }
+function onUpdateYes(){
+  hideUpdateBox();
+  setUpdateLock(true);
+  var d=(document.getElementById("date")?document.getElementById("date").value:"");
+  try{ setWriteStatus("Update 讀緊寫緊...", writeStatusTime(), "#a78bfa"); }catch(e){}
+  fetch(BASE, {method:"POST", body: JSON.stringify({action:"updateFromMerged", date:d})})
+  .then(function(res){ return res.json(); })
+  .then(function(j){
+    setUpdateLock(false);
+    if(!j || !j.ok){
+      showUpdateBox("Update 失敗", "寫入失敗："+((j&&j.error)||"未知"), "result");
+      try{ setWriteStatus("Update 失敗", writeStatusTime(), "#ff5555"); }catch(e){}
+      return;
+    }
+    var up=Number(j.uploaded||0), wr=Number(j.wrote||0);
+    var ok=(up===wr && up>0);
+    var title=ok?"Update 成功":"Update 失敗";
+    var msg=(ok?"成功":"失敗")+" 上傳"+up+"格 寫入"+wr+"格";
+    if(!ok && j.miss && j.miss.length){ msg+="\n搵唔到欄目："+j.miss.join("、"); }
+    showUpdateBox(title, msg, "result");
+    try{ setWriteStatus(msg, writeStatusTime(), ok?"#00ff88":"#ff5555"); }catch(e){}
+    window._updateLast=j;try{var dd=document.getElementById("date")?document.getElementById("date").value:"";var tt=writeStatusTime().slice(0,5);try{localStorage.setItem("updateTime_"+dd,tt);localStorage.removeItem("updateDirty_"+dd);}catch(e){}try{refreshUpdateTime();}catch(e){}var elu=document.getElementById("a-Update");if(elu) elu.textContent=tt;}catch(e){}
+  })
+  .catch(function(e){
+    setUpdateLock(false);
+    showUpdateBox("Update 失敗", "寫入失敗："+e.message, "result");
+    try{ setWriteStatus("Update 失敗", writeStatusTime(), "#ff5555"); }catch(e){}
+  });
+}
+function onUpdateOk(){
+  hideUpdateBox();
+  setUpdateLock(false);
+  try{
+    var d=(document.getElementById("date")?document.getElementById("date").value:"");
+    if(d && typeof loadDay==="function"){ loadDay(d); }
+    else if(typeof cbMain==="function"){ /* 唔強行 refresh，等下一次撳掣會更新 */ }
+  }catch(e){}
+}
+function setBtn(l, txt){isSending=l;let b=document.getElementById("btnSend");let amtEl=document.getElementById("amount");b.disabled=l;if(amtEl){amtEl.disabled=l;if(l){amtEl.placeholder=txt||"傳送中...";amtEl.value="";} else {amtEl.placeholder="金額 / 次數";}}b.textContent=txt||(l?"傳送中...":"傳送");document.querySelectorAll(".card").forEach(c=>{if(c.classList.contains("no-click")||c.classList.contains("empty")){c.style.pointerEvents="none";return;}c.style.pointerEvents=l?"none":"auto";if(l) c.style.opacity="0.5"; else c.style.opacity="1";});}
+
+// 372d: 增值 - 左3右5,文字掣,唔加圖案,照返372b隧道嗰種文字掣樣
+const TOPUP_LEFT=[{key:"八達通使用",disp:"商用八達通"},{key:"八達通錢包---使用",disp:"八達通錢包"},{key:"現金",disp:"現金"}];
+const TOPUP_RIGHT=[{key:"手機八達通---增值",disp:"手機八達通"},{key:"支付寶---增值",disp:"支付寶"},{key:"八達通卡---增值",disp:"八達通卡"},{key:"八達通錢包---增值",disp:"八達通錢包"},{key:"其他用處",disp:"其他用處"}];
+function topupBtnStyle(active){ return "flex:1;min-height:70px;border-radius:14px;background:"+(active?"#facc15":"#1c1c1e")+";border:2px solid #facc15;color:"+(active?"#000":"#facc15")+";font-weight:900;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 2px;gap:2px;"; }
+function topupBlueHtml(key){
+  let map={"八達通使用":"a-octopus-app","八達通錢包---使用":"a-octWallet-app","手機八達通---增值":"a-mobileOct-app","支付寶---增值":"a-alipayUse-app","八達通卡---增值":"a-octCard-app","八達通錢包---增值":"a-octWallet-app","uber使用":"a-uber-app","支付寶---使用":"a-alipayUse-app","Wonderpay使用":"a-wonderpay-app","滴滴使用":"a-didi-app","的神使用":"a-dishen-app","HSBC---收入":"a-fps-app"};
+  let id=map[key]; if(!id) return "";
+  let el=document.getElementById(id); let v=el?el.textContent.trim():""; if(!v) v="\u2026";
+  return '<div style="color:#38bdf8;font-size:13px;font-weight:800;line-height:1.1;">'+v+'</div>';
+}
+function showTopupSelector(){
+  let box=document.getElementById("topupBox"); if(!box) return;
+  let leftHtml=TOPUP_LEFT.map(o=>'<button type="button" id="topupL-'+o.key+'" onclick="pickTopupLeft(\''+o.key+'\')" style="'+topupBtnStyle(window._topupLeft===o.key)+'">'+o.disp+topupBlueHtml(o.key)+'</button>').join("");
+  let rightHtml=TOPUP_RIGHT.map(o=>'<button type="button" id="topupR-'+o.key+'" onclick="pickTopupRight(\''+o.key+'\')" style="'+topupBtnStyle(window._topupRight===o.key)+'">'+o.disp+topupBlueHtml(o.key)+'</button>').join("");
+  // 左3,中箭嘴,右5,三欄,文字掣,無圖案
+  let html='<div style="display:flex;flex-direction:row;gap:8px;align-items:stretch;">'
+    +'<div style="display:flex;flex-direction:column;gap:8px;flex:1;">'+leftHtml+'</div>'
+    +'<div style="display:flex;flex-direction:column;gap:8px;flex:0 0 44px;align-items:center;justify-content:center;"><div style="font-size:28px;color:#facc15;font-weight:900;">&rarr;</div><div style="font-size:11px;color:#888;text-align:center;">左&rarr;右</div></div>'
+    +'<div style="display:flex;flex-direction:column;gap:8px;flex:1;">'+rightHtml+'</div></div>';
+  box.innerHTML=html; box.style.display="flex"; box.style.width="100%";
+  let tb=document.getElementById("tunnelBox"); if(tb) tb.style.display="none";
+  document.getElementById("amtBox").style.display="";
+  topupRefreshAmt();
+  // 現金+其他用處唔可以一齊撳,block咗
+  topupRefreshBlock();
+  let sb=document.getElementById("btnSend"); if(sb){ let ok=!!(window._topupLeft&&window._topupRight); sb.disabled=!ok; sb.style.opacity=ok?"1":"0.4"; sb.textContent=ok?"傳送":"請先揀左右各一粒"; }
+  try{ let _bar=document.getElementById("bottomBar"); if(_bar){ _bar.style.height="auto"; _bar.style.minHeight="0px"; _bar.style.maxHeight="none"; _bar.style.overflow="visible"; } }catch(e){}
+}
+function topupRefreshAmt(){
+  let amt=document.getElementById("amount"); let ab=document.getElementById("amtBox"); if(!amt) return;
+  let ok=!!(window._topupLeft&&window._topupRight);
+  amt.disabled=!ok;
+  if(ab) ab.style.opacity=ok?"1":"0.4";
+  if(!ok){ try{ amt.blur(); }catch(e){} }
+  else { setTimeout(()=>{ try{ amt.focus(); amt.select && amt.select(); }catch(e){} }, 150); }
+}
+function topupRefreshBlock(){
+  // 左現金 -> 右其他用處撳唔到; 右其他用處 -> 左現金撳唔到
+  let blockR = (window._topupLeft==="現金");
+  let blockL = (window._topupRight==="其他用處");
+  let r=document.getElementById("topupR-其他用處"); if(r){ r.style.pointerEvents=blockR?"none":"auto"; r.style.opacity=blockR?"0.3":"1"; }
+  let l=document.getElementById("topupL-現金"); if(l){ l.style.pointerEvents=blockL?"none":"auto"; l.style.opacity=blockL?"0.3":"1"; }
+}
+function pickTopupLeft(k){
+  if(window._topupRight==="其他用處" && k==="現金") return; // block,唔出popup
+  window._topupLeft=k; showTopupSelector();
+  let tag=document.getElementById("selectedTagDisplay"); if(tag){ tag.textContent="增值: "+(TOPUP_LEFT.find(o=>o.key===k)?.disp||k)+" → "+(TOPUP_RIGHT.find(o=>o.key===window._topupRight)?.disp||"未揀右邊"); tag.style.color="#00ff88"; }
+}
+function pickTopupRight(k){
+  if(window._topupLeft==="現金" && k==="其他用處") return; // block,唔出popup
+  window._topupRight=k; showTopupSelector();
+  let tag=document.getElementById("selectedTagDisplay"); if(tag){ tag.textContent="增值: "+(TOPUP_LEFT.find(o=>o.key===window._topupLeft)?.disp||"未揀左邊")+" → "+(TOPUP_RIGHT.find(o=>o.key===k)?.disp||k); tag.style.color="#00ff88"; }
+}
+function hideTopupSelector(){
+  window._topupMode=false; window._topupLeft=null; window._topupRight=null;
+  let tb=document.getElementById("topupBox"); if(tb) tb.style.display="none";
+  let ab=document.getElementById("amtBox"); if(ab){ ab.style.display=""; ab.style.opacity="1"; }
+  let amt=document.getElementById("amount"); if(amt) amt.disabled=false;
+  let sb=document.getElementById("btnSend"); if(sb){ sb.disabled=false; sb.style.opacity="1"; sb.textContent="傳送"; }
+}
+function cancelTopupAll(){
+  hideTopupSelector(); selected=""; lastPickedId="";
+  document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});
+  let tg=document.getElementById("selectedTagDisplay"); if(tg){ tg.textContent="未選"; tg.style.color="#facc15"; }
+  try{ document.getElementById("amount").value=""; }catch(e){}
+  hideBottomInput();
+}
+const TRANSFER_LEFT=[{key:"uber使用",disp:"uber"},{key:"八達通使用",disp:"商用八達通"},{key:"支付寶---使用",disp:"支付寶"},{key:"Wonderpay使用",disp:"Wonderpay"},{key:"滴滴使用",disp:"滴滴"},{key:"的神使用",disp:"的神"},{key:"八達通錢包---使用",disp:"八達通錢包"}];
+const TRANSFER_RIGHT=[{key:"HSBC---收入",disp:"HSBC"}];
+function showTransferSelector(){
+  let box=document.getElementById("transferBox"); if(!box) return;
+  let leftHtml=TRANSFER_LEFT.map(o=>'<button type="button" id="transferL-'+o.key+'" onclick="pickTransferLeft(\''+o.key+'\')" style="'+topupBtnStyle(window._transferLeft===o.key)+'">'+o.disp+topupBlueHtml(o.key)+'</button>').join("");
+  let rightHtml=TRANSFER_RIGHT.map(o=>'<button type="button" id="transferR-'+o.key+'" onclick="pickTransferRight(\''+o.key+'\')" style="'+topupBtnStyle(window._transferRight===o.key)+'">'+o.disp+topupBlueHtml(o.key)+'</button>').join("");
+  let html='<div style="display:flex;flex-direction:row;gap:8px;align-items:stretch;">'
+    +'<div style="display:flex;flex-direction:column;gap:8px;flex:1;">'+leftHtml+'</div>'
+    +'<div style="display:flex;flex-direction:column;gap:8px;flex:0 0 44px;align-items:center;justify-content:center;"><div style="font-size:28px;color:#facc15;font-weight:900;">&rarr;</div><div style="font-size:11px;color:#888;text-align:center;">左&rarr;右</div></div>'
+    +'<div style="display:flex;flex-direction:column;gap:8px;flex:1;">'+rightHtml+'</div></div>';
+  box.innerHTML=html; box.style.display="flex"; box.style.width="100%";
+  document.getElementById("amtBox").style.display="";
+  let ok=!!(window._transferLeft&&window._transferRight);
+  let amt=document.getElementById("amount"); let ab=document.getElementById("amtBox");
+  if(amt) amt.disabled=!ok; if(ab) ab.style.opacity=ok?"1":"0.4";
+  if(ok){ setTimeout(()=>{ try{ amt.focus(); amt.select && amt.select(); }catch(e){} },150); } else if(amt){ try{ amt.blur(); }catch(e){} }
+  let sb=document.getElementById("btnSend"); if(sb){ sb.disabled=!ok; sb.style.opacity=ok?"1":"0.4"; sb.textContent=ok?"傳送":"請先揀左右各一粒"; }
+  try{ let _bar=document.getElementById("bottomBar"); if(_bar){ _bar.style.height="auto"; _bar.style.minHeight="0px"; _bar.style.maxHeight="none"; _bar.style.overflow="visible"; } }catch(e){}
+}
+function pickTransferLeft(k){ window._transferLeft=k; showTransferSelector(); let tag=document.getElementById("selectedTagDisplay"); if(tag){ tag.textContent="過戶: "+(TRANSFER_LEFT.find(o=>o.key===k)?.disp||k)+" \u2192 "+(TRANSFER_RIGHT.find(o=>o.key===window._transferRight)?.disp||"未揀右邊"); tag.style.color="#00ff88"; } }
+function pickTransferRight(k){ window._transferRight=k; showTransferSelector(); let tag=document.getElementById("selectedTagDisplay"); if(tag){ tag.textContent="過戶: "+(TRANSFER_LEFT.find(o=>o.key===window._transferLeft)?.disp||"未揀左邊")+" \u2192 "+(TRANSFER_RIGHT.find(o=>o.key===k)?.disp||k); tag.style.color="#00ff88"; } }
+function hideTransferSelector(){ window._transferMode=false; window._transferLeft=null; window._transferRight=null; let tb=document.getElementById("transferBox"); if(tb) tb.style.display="none"; let ab=document.getElementById("amtBox"); if(ab){ ab.style.display=""; ab.style.opacity="1"; } let amt=document.getElementById("amount"); if(amt) amt.disabled=false; let sb=document.getElementById("btnSend"); if(sb){ sb.disabled=false; sb.style.opacity="1"; sb.textContent="傳送"; } }
+function cancelTransferAll(){ hideTransferSelector(); selected=""; lastPickedId=""; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let tg=document.getElementById("selectedTagDisplay"); if(tg){ tg.textContent="未選"; tg.style.color="#facc15"; } try{ document.getElementById("amount").value=""; }catch(e){} hideBottomInput(); }
+function topupUpdateYellow(pay, amt){
+  try{
+    window._counts = window._counts || {};
+    window._counts[pay] = Number(window._counts[pay]||0) + Number(amt||0);
+    let el=document.getElementById("a-"+pay); if(el){ el.textContent=fmt(pay, getDisplayAmount(pay, window._counts)); } if(pay==="八達通使用"||pay==="八達通卡---增值"||pay==="八達通錢包---增值"){ let src=document.getElementById("a-octopus-app"); let dst=document.getElementById("a-octUse-app"); if(src&&dst) dst.textContent=src.textContent; }
+  }catch(e){}
+}
+
+
+function showIncome(){window._incomeMode=true;let w=document.getElementById("incomeBox");if(w)w.style.display="flex";["tunnelBox","topupBox","transferBox","collectBox","bankBox","epayBox","yitongBox","parkBox","uberBox"].forEach(id=>{let e=document.getElementById(id);if(e)e.style.display="none";});let ab=document.getElementById("amtBox");if(ab)ab.style.display="none";let ab2=document.getElementById("amtBox2");if(ab2)ab2.style.display="none";let sb=document.getElementById("btnSend");if(sb){sb.disabled=true;sb.style.opacity="0.4";sb.textContent="請先揀一格";}}
+function hideIncome(){window._incomeMode=false;let w=document.getElementById("incomeBox");if(w)w.style.display="none";let ab=document.getElementById("amtBox");if(ab){ab.style.display="";ab.style.opacity="1";}let sb=document.getElementById("btnSend");if(sb){sb.disabled=false;sb.style.opacity="1";sb.textContent="傳送";}}
+function cancelIncomeAll(){hideIncome();selected="";lastPickedId="";document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});let tg=document.getElementById("selectedTagDisplay");if(tg){tg.textContent="未選";tg.style.color="#facc15";}try{document.getElementById("amount").value="";}catch(e){}hideBottomInput();}
+function showUber(){window._uberMode=true;let _ib=document.getElementById("incomeBox");if(_ib)_ib.style.display="none";let w=document.getElementById("uberBox");if(w)w.style.display="flex";["tunnelBox","topupBox","transferBox","collectBox","bankBox","epayBox","yitongBox","parkBox"].forEach(id=>{let e=document.getElementById(id);if(e)e.style.display="none";});let ab=document.getElementById("amtBox");if(ab)ab.style.display="none";let ab2=document.getElementById("amtBox2");if(ab2)ab2.style.display="none";let sb=document.getElementById("btnSend");if(sb){sb.disabled=true;sb.style.opacity="0.4";sb.textContent="請先揀一格";}}
+function hideUber(){window._uberMode=false;let w=document.getElementById("uberBox");if(w)w.style.display="none";let ab2=document.getElementById("amtBox2");if(ab2)ab2.style.display="none";let a1=document.getElementById("amount");if(a1)a1.placeholder="金額 / 次數";let ab=document.getElementById("amtBox");if(ab){ab.style.display="";ab.style.opacity="1";}let sb=document.getElementById("btnSend");if(sb){sb.disabled=false;sb.style.opacity="1";sb.textContent="傳送";}}
+function cancelUberAll(){hideUber();selected="";lastPickedId="";document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});let tg=document.getElementById("selectedTagDisplay");if(tg){tg.textContent="未選";tg.style.color="#facc15";}try{document.getElementById("amount").value="";document.getElementById("amount2").value="";}catch(e){}hideBottomInput();}
+function showCollect(){window._collectMode=true;let w=document.getElementById("collectBox");if(w)w.style.display="flex";["tunnelBox","topupBox","transferBox","bankBox","epayBox","yitongBox","parkBox"].forEach(id=>{let e=document.getElementById(id);if(e)e.style.display="none";});let ab=document.getElementById("amtBox");if(ab)ab.style.display="none";let sb=document.getElementById("btnSend");if(sb){sb.disabled=true;sb.style.opacity="0.4";sb.textContent="請先揀一格";}}
+function hideCollect(){window._collectMode=false;let w=document.getElementById("collectBox");if(w)w.style.display="none";let ab=document.getElementById("amtBox");if(ab){ab.style.display="";ab.style.opacity="1";}let sb=document.getElementById("btnSend");if(sb){sb.disabled=false;sb.style.opacity="1";sb.textContent="傳送";}}
+function cancelCollectAll(){hideCollect();selected="";lastPickedId="";document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});let tg=document.getElementById("selectedTagDisplay");if(tg){tg.textContent="未選";tg.style.color="#facc15";}try{document.getElementById("amount").value="";}catch(e){}hideBottomInput();}
+
+function showBank(){window._bankMode=true;let w=document.getElementById("bankBox");if(w)w.style.display="flex";["tunnelBox","topupBox","transferBox","collectBox","epayBox","yitongBox","parkBox"].forEach(id=>{let e=document.getElementById(id);if(e)e.style.display="none";});let ab=document.getElementById("amtBox");if(ab)ab.style.display="none";let sb=document.getElementById("btnSend");if(sb){sb.disabled=true;sb.style.opacity="0.4";sb.textContent="請先揀一格";}}
+function hideBank(){window._bankMode=false;let w=document.getElementById("bankBox");if(w)w.style.display="none";let ab=document.getElementById("amtBox");if(ab){ab.style.display="";ab.style.opacity="1";}let sb=document.getElementById("btnSend");if(sb){sb.disabled=false;sb.style.opacity="1";sb.textContent="傳送";}}
+function cancelBankAll(){hideBank();selected="";lastPickedId="";document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});let tg=document.getElementById("selectedTagDisplay");if(tg){tg.textContent="未選";tg.style.color="#facc15";}try{document.getElementById("amount").value="";}catch(e){}hideBottomInput();}
+
+function showEpay(){window._epayMode=true;["5.1","5.3","5.4"].forEach(k=>{let b=document.getElementById("c-"+k); if(b){b.style.background="";b.style.color="";}});EPAY_ORDER.forEach(k=>{let b=document.getElementById(k==="HSBC---支出"?"c2-"+k:"c-"+k); if(b)b.style.display="";});let w=document.getElementById("epayBox");if(w)w.style.display="flex";["tunnelBox","topupBox","transferBox","collectBox","bankBox","yitongBox","parkBox"].forEach(id=>{let e=document.getElementById(id);if(e)e.style.display="none";});let ab=document.getElementById("amtBox");if(ab)ab.style.display="none";let sb=document.getElementById("btnSend");if(sb){sb.disabled=true;sb.style.opacity="0.4";sb.textContent="請先揀一格";}}
+function hideEpay(){window._epayMode=false;let w=document.getElementById("epayBox");if(w)w.style.display="none";let ab=document.getElementById("amtBox");if(ab){ab.style.display="";ab.style.opacity="1";}let sb=document.getElementById("btnSend");if(sb){sb.disabled=false;sb.style.opacity="1";sb.textContent="傳送";}}
+function cancelEpayAll(){hideEpay();selected="";lastPickedId="";document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});let tg=document.getElementById("selectedTagDisplay");if(tg){tg.textContent="未選";tg.style.color="#facc15";}try{document.getElementById("amount").value="";}catch(e){}hideBottomInput();}
+function showYitong(){window._yitongMode=true;let w=document.getElementById("yitongBox");if(w)w.style.display="flex";["tunnelBox","topupBox","transferBox","collectBox","bankBox","epayBox","parkBox"].forEach(id=>{let e=document.getElementById(id);if(e)e.style.display="none";});let ab=document.getElementById("amtBox");if(ab)ab.style.display="none";let sb=document.getElementById("btnSend");if(sb){sb.disabled=true;sb.style.opacity="0.4";sb.textContent="請先揀一格";}}
+function hideYitong(){window._yitongMode=false;let w=document.getElementById("yitongBox");if(w)w.style.display="none";let ab=document.getElementById("amtBox");if(ab){ab.style.display="";ab.style.opacity="1";}let sb=document.getElementById("btnSend");if(sb){sb.disabled=false;sb.style.opacity="1";sb.textContent="傳送";}}
+function cancelYitongAll(){hideYitong();selected="";lastPickedId="";document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});let tg=document.getElementById("selectedTagDisplay");if(tg){tg.textContent="未選";tg.style.color="#facc15";}try{document.getElementById("amount").value="";}catch(e){}hideBottomInput();}
+function showPark(){window._parkMode=true;let w=document.getElementById("parkBox");if(w)w.style.display="flex";["tunnelBox","topupBox","transferBox","collectBox","bankBox","epayBox","yitongBox"].forEach(id=>{let e=document.getElementById(id);if(e)e.style.display="none";});let ab=document.getElementById("amtBox");if(ab)ab.style.display="none";let sb=document.getElementById("btnSend");if(sb){sb.disabled=true;sb.style.opacity="0.4";sb.textContent="請先揀一格";}}
+function hidePark(){window._parkMode=false;let w=document.getElementById("parkBox");if(w)w.style.display="none";let ab=document.getElementById("amtBox");if(ab){ab.style.display="";ab.style.opacity="1";}let sb=document.getElementById("btnSend");if(sb){sb.disabled=false;sb.style.opacity="1";sb.textContent="傳送";}}
+function cancelParkAll(){hidePark();selected="";lastPickedId="";document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});let tg=document.getElementById("selectedTagDisplay");if(tg){tg.textContent="未選";tg.style.color="#facc15";}try{document.getElementById("amount").value="";}catch(e){}hideBottomInput();}
+function showLastInput(v){let e=document.getElementById("lastInputVal");if(e)e.textContent=(v==null?"":String(v));}
+function pick(p){
+  if(window._pendingGasMoney!=null && p!=="升") window._pendingGasMoney=null;
+  if(isSending) return; if(window._updateLocked) return;
+   if(window._uberMode && p!=="uber其他付款" && !["uber","uber現金","uber八達通","uber支付寶","取消有責"].includes(p)) cancelUberAll();
+   if(window._incomeMode && p!=="收入" && !INCOME_INNER.includes(p)) cancelIncomeAll();
+   if(p==="收入"){ if(window._incomeMode){ cancelIncomeAll(); return; } if(window._uberMode) cancelUberAll(); if(window._yitongMode) cancelYitongAll(); if(window._parkMode) cancelParkAll(); if(window._collectMode) cancelCollectAll(); if(window._bankMode) cancelBankAll(); if(window._epayMode) cancelEpayAll(); if(window._topupMode) cancelTopupAll(); if(window._transferMode) cancelTransferAll();  if(window._tunnelMode||window._tunnelRootMode) cancelTunnelAll(); selected=""; lastPickedId="c-收入"; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let ie=document.getElementById("c-收入"); if(ie)ie.classList.add("active"); let tagI=document.getElementById("selectedTagDisplay"); if(tagI){tagI.textContent="收入";tagI.style.color="#00ff88";} showIncome(); focusBottomInputNear(ie||document.getElementById("bottomBar")); return; }
+   if(window._incomeMode && INCOME_INNER.includes(p) && p!=="uber其他付款"){ selected=p; lastPickedId="c-收入"; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let ie2=document.getElementById("c-收入"); if(ie2)ie2.classList.add("active"); let iel=document.getElementById("c-"+p); if(iel)iel.classList.add("active"); let ib=document.getElementById("incomeBox"); if(ib)ib.style.display="none"; let abi=document.getElementById("amtBox"); if(abi){abi.style.display="";abi.style.opacity="1";} let sbi=document.getElementById("btnSend"); if(sbi){sbi.disabled=false;sbi.style.opacity="1";sbi.textContent="傳送";} let tagI2=document.getElementById("selectedTagDisplay"); if(tagI2){tagI2.textContent=getDisplayName(p).replace(/<br>/g," ");tagI2.style.color="#00ff88";} focusBottomInputNear(ie2||document.getElementById("bottomBar")); return; }
+   if(p==="uber其他付款"){ if(window._uberMode){ cancelUberAll(); return; } let _fromIncome=!!window._incomeMode; window._uberFromIncome=_fromIncome; if(_fromIncome) hideIncome(); if(window._yitongMode) cancelYitongAll(); if(window._parkMode) cancelParkAll(); if(window._collectMode) cancelCollectAll(); if(window._bankMode) cancelBankAll(); if(window._epayMode) cancelEpayAll(); if(window._topupMode) cancelTopupAll(); if(window._transferMode) cancelTransferAll();  if(window._tunnelMode||window._tunnelRootMode) cancelTunnelAll(); selected=""; lastPickedId=(_fromIncome?"c-收入":"c-uber其他付款"); document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let ue=document.getElementById(_fromIncome?"c-收入":"c-uber其他付款"); if(ue)ue.classList.add("active"); let tagU=document.getElementById("selectedTagDisplay"); if(tagU){tagU.textContent="uber其他付款";tagU.style.color="#00ff88";} showUber(); focusBottomInputNear(ue||document.getElementById("bottomBar")); return; }
+   if(window._uberMode && ["uber","uber現金","uber八達通","uber支付寶","取消有責"].includes(p)){ selected=p; lastPickedId=(window._uberFromIncome?"c-收入":"c-uber其他付款"); document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let ue2=document.getElementById(window._uberFromIncome?"c-收入":"c-uber其他付款"); if(ue2)ue2.classList.add("active"); let uel=document.getElementById("c-"+p); if(uel)uel.classList.add("active"); let ub=document.getElementById("uberBox"); if(ub)ub.style.display="none"; let ab3=document.getElementById("amtBox"); if(ab3){ab3.style.display="";ab3.style.opacity="1";} let ab4=document.getElementById("amtBox2"); let a1=document.getElementById("amount"); let a2=document.getElementById("amount2"); if(a1)a1.value=(p==="取消有責"?"1":""); if(a2)a2.value=""; if(p==="uber"||p==="取消有責"){ if(ab4)ab4.style.display="none"; if(a1)a1.placeholder=(p==="uber"?"uber":"取消有責任"); }else{ if(ab4)ab4.style.display="none"; window._uberStep=1; if(a1)a1.placeholder=p; if(a2)a2.placeholder="uber"; } let tagU2=document.getElementById("selectedTagDisplay"); if(tagU2){tagU2.textContent=(p==="uber"?"uber":p==="取消有責"?"取消有責任":p+" + uber");tagU2.style.color="#00ff88";} let sb2=document.getElementById("btnSend"); if(sb2){sb2.disabled=false;sb2.style.opacity="1";sb2.textContent="傳送";} focusBottomInputNear(ue2||document.getElementById("bottomBar")); return; }
+   if(p==="易通行---車租"){ if(window._yitongMode){ cancelYitongAll(); return; } if(window._parkMode) cancelParkAll(); if(window._collectMode) cancelCollectAll(); if(window._bankMode) cancelBankAll(); if(window._epayMode) cancelEpayAll(); if(window._topupMode) cancelTopupAll(); if(window._transferMode) cancelTransferAll();  if(window._tunnelMode||window._tunnelRootMode) cancelTunnelAll(); selected=""; lastPickedId="c-易通行---車租"; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let ye=document.getElementById("c-易通行---車租"); if(ye)ye.classList.add("active"); let tagY=document.getElementById("selectedTagDisplay"); if(tagY){tagY.textContent="易通行 車租";tagY.style.color="#00ff88";} showYitong(); focusBottomInputNear(ye||document.getElementById("bottomBar")); return; }
+   if(window._yitongMode && YITONG_ORDER.includes(p)){ selected=p; lastPickedId="c-"+p; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let yel=document.getElementById("c-易通行---車租"); if(yel)yel.classList.add("active"); let ely=document.getElementById("c-"+p); if(ely)ely.classList.add("active"); let yb=document.getElementById("yitongBox"); if(yb)yb.style.display="none"; let aby=document.getElementById("amtBox"); if(aby){aby.style.display="";aby.style.opacity="1";} let sby=document.getElementById("btnSend"); if(sby){sby.disabled=false;sby.style.opacity="1";sby.textContent="傳送";} let tagYy=document.getElementById("selectedTagDisplay"); if(tagYy){tagYy.textContent=p.replace(/---/g," ");tagYy.style.color="#00ff88";} focusBottomInputNear(yel||document.getElementById("bottomBar")); return; }
+   if(p==="泊車"){ if(window._parkMode){ cancelParkAll(); return; } if(window._yitongMode) cancelYitongAll(); if(window._collectMode) cancelCollectAll(); if(window._bankMode) cancelBankAll(); if(window._epayMode) cancelEpayAll(); if(window._topupMode) cancelTopupAll(); if(window._transferMode) cancelTransferAll();  if(window._tunnelMode||window._tunnelRootMode) cancelTunnelAll(); selected=""; lastPickedId="c-泊車"; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let pe=document.getElementById("c-泊車"); if(pe)pe.classList.add("active"); let tagP=document.getElementById("selectedTagDisplay"); if(tagP){tagP.textContent="泊車";tagP.style.color="#00ff88";} showPark(); focusBottomInputNear(pe||document.getElementById("bottomBar")); return; }
+   if(window._parkMode && PARK_ORDER.includes(p)){ selected=p; lastPickedId="c-"+p; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let pel=document.getElementById("c-泊車"); if(pel)pel.classList.add("active"); let elp=document.getElementById("c-"+p); if(elp)elp.classList.add("active"); let pb=document.getElementById("parkBox"); if(pb)pb.style.display="none"; let abp=document.getElementById("amtBox"); if(abp){abp.style.display="";abp.style.opacity="1";} let sbp=document.getElementById("btnSend"); if(sbp){sbp.disabled=false;sbp.style.opacity="1";sbp.textContent="傳送";} let tagPp=document.getElementById("selectedTagDisplay"); if(tagPp){tagPp.textContent=p.replace(/---/g," ");tagPp.style.color="#00ff88";} focusBottomInputNear(pel||document.getElementById("bottomBar")); return; }
+   if(p==="收藏"){ if(window._collectMode){ cancelCollectAll(); return; } if(window._yitongMode) cancelYitongAll(); if(window._parkMode) cancelParkAll(); if(window._bankMode) cancelBankAll(); if(window._epayMode) cancelEpayAll(); if(window._topupMode) cancelTopupAll(); if(window._transferMode) cancelTransferAll();  if(window._tunnelMode||window._tunnelRootMode) cancelTunnelAll(); selected=""; lastPickedId="c-收藏"; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let ce=document.getElementById("c-收藏"); if(ce)ce.classList.add("active"); let tagC=document.getElementById("selectedTagDisplay"); if(tagC){tagC.textContent="收藏";tagC.style.color="#00ff88";} showCollect(); focusBottomInputNear(ce||document.getElementById("bottomBar")); return; }
+   if(p==="銀行"){ if(window._bankMode){ cancelBankAll(); return; } if(window._yitongMode) cancelYitongAll(); if(window._parkMode) cancelParkAll(); if(window._collectMode) cancelCollectAll(); if(window._epayMode) cancelEpayAll(); if(window._topupMode) cancelTopupAll(); if(window._transferMode) cancelTransferAll();  if(window._tunnelMode||window._tunnelRootMode) cancelTunnelAll(); selected=""; lastPickedId="c-銀行"; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let be=document.getElementById("c-銀行"); if(be)be.classList.add("active"); let tagB=document.getElementById("selectedTagDisplay"); if(tagB){tagB.textContent="銀行";tagB.style.color="#00ff88";} showBank(); focusBottomInputNear(be||document.getElementById("bottomBar")); return; }
+   if(window._bankMode && BANK_ORDER.includes(p)){ selected=p; lastPickedId="c-"+p; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let bel=document.getElementById("c-銀行"); if(bel)bel.classList.add("active"); let elb=document.getElementById("c-"+p); if(elb)elb.classList.add("active"); let bb=document.getElementById("bankBox"); if(bb)bb.style.display="none"; let ab3=document.getElementById("amtBox"); if(ab3){ab3.style.display="";ab3.style.opacity="1";} let sb3=document.getElementById("btnSend"); if(sb3){sb3.disabled=false;sb3.style.opacity="1";sb3.textContent="傳送";} let tagBb=document.getElementById("selectedTagDisplay"); if(tagBb){tagBb.textContent=p.replace(/---/g," ");tagBb.style.color="#00ff88";} focusBottomInputNear(bel||document.getElementById("bottomBar")); return; }
+   if(p==="電子支付"){ if(window._epayMode){ cancelEpayAll(); return; } if(window._yitongMode) cancelYitongAll(); if(window._parkMode) cancelParkAll(); if(window._collectMode) cancelCollectAll(); if(window._bankMode) cancelBankAll(); if(window._topupMode) cancelTopupAll(); if(window._transferMode) cancelTransferAll();  if(window._tunnelMode||window._tunnelRootMode) cancelTunnelAll(); selected=""; lastPickedId="c-電子支付"; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let ee=document.getElementById("c-電子支付"); if(ee)ee.classList.add("active"); let tagE2=document.getElementById("selectedTagDisplay"); if(tagE2){tagE2.textContent="電子支付";tagE2.style.color="#00ff88";} showEpay(); focusBottomInputNear(ee||document.getElementById("bottomBar")); return; }
+   if(window._epayMode && EPAY_ORDER.includes(p)){ ["5.1","5.3","5.4"].forEach(k=>{let b=document.getElementById("c-"+k); if(b){b.style.background="";b.style.color="";}}); window._activeMultiplierKey=null; selected=p; lastPickedId=(p==="HSBC---支出"?"c2-"+p:"c-"+p); document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let eel=document.getElementById("c-電子支付"); if(eel)eel.classList.add("active"); let ele=document.getElementById(lastPickedId); if(ele)ele.classList.add("active"); let eb=document.getElementById("epayBox"); if(eb)eb.style.display="none"; let ab4=document.getElementById("amtBox"); if(ab4){ab4.style.display="";ab4.style.opacity="1";} let sb4=document.getElementById("btnSend"); if(sb4){sb4.disabled=false;sb4.style.opacity="1";sb4.textContent="傳送";} let tagEe=document.getElementById("selectedTagDisplay"); if(tagEe){tagEe.textContent=p.replace(/---/g," ");tagEe.style.color="#00ff88";} focusBottomInputNear(eel||document.getElementById("bottomBar")); return; }
+   if(window._collectMode && COLLECT_ORDER.includes(p)){ selected=p; lastPickedId="c-"+p; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let cel=document.getElementById("c-收藏"); if(cel)cel.classList.add("active"); let elc=document.getElementById("c-"+p); if(elc)elc.classList.add("active"); let cb=document.getElementById("collectBox"); if(cb)cb.style.display="none"; let ab2=document.getElementById("amtBox"); if(ab2){ab2.style.display="";ab2.style.opacity="1";} let sb2=document.getElementById("btnSend"); if(sb2){sb2.disabled=false;sb2.style.opacity="1";sb2.textContent="傳送";} let tagCc=document.getElementById("selectedTagDisplay"); if(tagCc){tagCc.textContent=p.replace(/---/g," ");tagCc.style.color="#00ff88";} focusBottomInputNear(cel||document.getElementById("bottomBar")); return; }
+   // 372d: 增值第二撳取消晒,同隧道一樣
+   if(p==="過戶"){ if(window._transferMode){ cancelTransferAll(); return; } if(window._topupMode) cancelTopupAll(); if(window._transferMode) cancelTransferAll(); if(window._yitongMode) cancelYitongAll(); if(window._parkMode) cancelParkAll(); if(window._collectMode) cancelCollectAll(); if(window._bankMode) cancelBankAll(); if(window._epayMode) cancelEpayAll(); if(window._incomeMode) hideIncome(); if(window._uberMode) cancelUberAll(); window._transferMode=true; window._transferLeft=null; window._transferRight=null; selected="過戶"; lastPickedId="c-過戶"; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let ge=document.getElementById("c-過戶"); if(ge) ge.classList.add("active"); let tagG=document.getElementById("selectedTagDisplay"); tagG.textContent="過戶"; tagG.style.color="#00ff88"; showTransferSelector(); focusBottomInputNear(ge || document.getElementById("bottomBar")); return; }
+  if(p==="增值"){ if(window._topupMode){ cancelTopupAll(); return; } if(window._yitongMode) cancelYitongAll(); if(window._parkMode) cancelParkAll(); if(window._collectMode) cancelCollectAll(); if(window._bankMode) cancelBankAll(); if(window._epayMode) cancelEpayAll();  window._topupMode=true; window._topupLeft=null; window._topupRight=null; selected="增值"; lastPickedId="c-增值"; document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");}); let ve=document.getElementById("c-增值"); if(ve) ve.classList.add("active"); let tagE=document.getElementById("selectedTagDisplay"); tagE.textContent="增值"; tagE.style.color="#00ff88"; showTopupSelector(); focusBottomInputNear(ve || document.getElementById("bottomBar")); return; }
+  let tagEl = document.getElementById("selectedTagDisplay");
+  if(GAS.includes(selected) && !GAS.includes(p)){ window._gasBuf={}; updateCalcDisplays(); }
+
+  
+  // 372a: 隧道得1粒掣, 第一層3個分類, 淨係撳返隧道先會取消晒
+  if(p==="隧道"){
+    if(window._tunnelRootMode || window._tunnelMode){ cancelTunnelAll(); return; }
+    
+    window._tunnelRootMode=true; window._tunnelMode=null; window._tunnelPick=null; window._tunnelPicks=[]; selected="";
+    lastPickedId="c-隧道";
+    document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});
+    let te0=document.getElementById("c-隧道"); if(te0) te0.classList.add("active");
+    let tagE0=document.getElementById("selectedTagDisplay"); tagE0.textContent="隧道"; tagE0.style.color="#00ff88";
+    showTunnelRootSelector();
+    focusBottomInputNear(te0 || document.getElementById('bottomBar'));
+    return;
+  }
+  if(TUNNEL_GROUPS[p]){
+    // 372a: 分類掣唔做取消, 撳分類就入第二層, 要取消只撳隧道
+    
+    window._tunnelMode=p; window._tunnelPick=null; window._tunnelPicks=[]; selected="";
+    lastPickedId="c-隧道";
+    document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});
+    let te=document.getElementById("c-隧道"); if(te) te.classList.add("active");
+    let tagE=document.getElementById("selectedTagDisplay"); tagE.textContent=p; tagE.style.color="#00ff88";
+    showTunnelSelector(p);
+    focusBottomInputNear(te || document.getElementById('bottomBar'));
+    return;
+  }
+  if(MULTIPLIER_CARDS.includes(p)){
+    let cnt = 1; // 鎖死1
+    window._activeMultiplierKey = p;
+    window._activeMultiplierVal = MULTIPLIER_VAL[p];
+    window._activeMultiplierCount = cnt;
+    
+    selected = "手機八達通---使用";
+    lastPickedId = "c-"+p;
+    document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});
+    let targetEl = document.getElementById("c-手機八達通---使用");
+    if(targetEl) targetEl.classList.add("active");
+    
+    let amtEl = document.getElementById("amount");
+    amtEl.value = cnt;
+    tagEl.textContent = "手機八達通---使用 "+p;
+    tagEl.style.color = "#00ff88";
+    let tEl = document.getElementById("c-手機八達通---使用");
+    let selfEl=document.getElementById("c-"+p); if(selfEl) selfEl.classList.add("active"); ["5.1","5.3","5.4"].forEach(k=>{let b=document.getElementById("c-"+k); if(!b)return; if(k===p){b.style.background="#facc15"; b.style.color="#000";}else{b.style.background=""; b.style.color="";}});
+    EPAY_ORDER.forEach(k=>{let b=document.getElementById(k==="HSBC---支出"?"c2-"+k:"c-"+k); if(b)b.style.display="none";});
+    let _ab=document.getElementById("amtBox"); if(_ab) _ab.style.display="none";
+    let _sb=document.getElementById("btnSend"); if(_sb){_sb.disabled=false;_sb.style.opacity="1";_sb.textContent="傳送";}
+    return;
+  }
+
+  
+  if(window._tunnelMode || window._tunnelRootMode) hideTunnelSelector();
+  let el=document.getElementById("c-"+p);
+  if(!el) return;
+  if(el.classList.contains("active")){
+    selected=""; 
+    lastPickedId="";
+    window._activeMultiplierKey=null;
+    document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});
+    document.getElementById("amount").value="";
+    tagEl.textContent = "未選";
+    tagEl.style.color = "#facc15";
+    if(GAS.includes(p)){ window._gasBuf={}; updateCalcDisplays(); }
+    hideBottomInput();
+    return;
+  }
+  selected=p; 
+  lastPickedId="c-"+p;
+  window._activeMultiplierKey=null;
+  document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});
+  el.classList.add("active");
+  if(TUNNEL.includes(p)) document.getElementById("amount").value="1";
+  if(p==="取消有責") document.getElementById("amount").value="1";
+
+  
+  tagEl.textContent = p.replace(/---/g," ");
+  tagEl.style.color = "#00ff88";
+  focusBottomInputNear(el);
+}
+
+
+
+function hideTunnelSelector(){
+  window._tunnelRootMode=false; window._tunnelMode=null; window._tunnelPick=null; window._tunnelPicks=[]; window._tunnelShuangDan=false; window._tunnelSecondPick=null;
+  let tb=document.getElementById("tunnelBox"); if(tb) tb.style.display="none";
+  let ab=document.getElementById("amtBox"); if(ab){ ab.style.display=""; ab.style.opacity="1"; }
+  let amt=document.getElementById("amount"); if(amt) amt.disabled=false;
+  let sb=document.getElementById("btnSend"); if(sb){sb.disabled=false; sb.style.opacity="1"; sb.textContent="傳送";}
+}
+// 372a: 淨係撳隧道先取消晒, 當冇撳過隧道, 收埋晒, 返去原本個頁面
+function cancelTunnelAll(){
+  window._tunnelRootMode=false; window._tunnelMode=null; window._tunnelPick=null; window._tunnelPicks=[]; window._tunnelShuangDan=false; window._tunnelSecondPick=null;
+  selected=""; lastPickedId="";
+  document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});
+  let tg=document.getElementById("selectedTagDisplay"); if(tg){tg.textContent="未選"; tg.style.color="#facc15";}
+  let tb=document.getElementById("tunnelBox"); if(tb) tb.style.display="none";
+  let ab=document.getElementById("amtBox"); if(ab){ ab.style.display=""; ab.style.opacity="1"; }
+  let amt=document.getElementById("amount"); if(amt) amt.disabled=false;
+  let sb=document.getElementById("btnSend"); if(sb){sb.disabled=false; sb.style.opacity="1"; sb.textContent="傳送";}
+  try{ document.getElementById("amount").value=""; }catch(e){}
+  hideBottomInput();
+}
+// 372a: 第一層, 3個分類
+function showTunnelRootSelector(){
+  let box=document.getElementById("tunnelBox"); if(!box) return;
+  let html='<div style="display:flex;flex-direction:row;gap:8px;">';
+  TUNNEL_MAIN_GROUPS.forEach(g=>{
+    html+='<button type="button" onclick="pick(\''+g+'\')" style="flex:1;min-width:0;height:70px;border-radius:14px;background:#1c1c1e;border:2px solid #facc15;color:#facc15;font-weight:900;font-size:17px;">'+(g==="uber通行費"?"uber<br>通行費":g)+'</button>';
+  });
+  html+='</div>';
+  box.innerHTML=html;
+  box.style.display="flex";
+  box.style.width="100%";
+  try{ let _bar=document.getElementById('bottomBar'); if(_bar){ _bar.style.height='auto'; _bar.style.minHeight='0px'; _bar.style.maxHeight='none'; _bar.style.overflow='visible'; } }catch(e){}
+  document.getElementById("amtBox").style.display="none";
+  let sb=document.getElementById("btnSend"); if(sb){sb.disabled=true; sb.style.opacity="0.4"; sb.textContent="請先揀分類";}
+}
+function showTunnelSelector(group){
+  let list=TUNNEL_GROUPS[group]||[];
+  let box=document.getElementById("tunnelBox"); if(!box) return;
+  let counts=window._counts||{};
+  let html="";
+  // 2 rows: first 2, rest 3 (for 5); for 2, single row
+  let rows;
+  if(group==="uber通行費"){ rows=[[list[0]], list.slice(1,3), list.slice(3)]; } else { rows = list.length===5 ? [list.slice(0,2), list.slice(2)] : [list]; }
+  rows.forEach(row=>{
+    html+='<div style="display:flex;flex-direction:row;gap:8px;">';
+    row.forEach(k=>{
+      let c = Number(counts[k]||0);
+      html+='<button type="button" id="tunnelBtn-'+k+'" onclick="pickTunnelVal(\''+k+'\')" style="flex:1;height:80px;border-radius:14px;background:#1c1c1e;border:2px solid #facc15;color:#facc15;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;"><span style="font-size:15px;line-height:1.2;">'+k+'</span><span style="font-size:18px;color:#facc15;line-height:1;">'+c+'</span></button>';
+    });
+    html+='</div>';
+  });
+  box.innerHTML=html;
+  box.style.display="flex";
+  box.style.width="100%";
+  try{ let _bar=document.getElementById('bottomBar'); if(_bar){ _bar.style.height='auto'; _bar.style.minHeight='0px'; _bar.style.maxHeight='none'; _bar.style.overflow='visible'; } }catch(e){}
+  document.getElementById("amtBox").style.display="none";
+  let sb=document.getElementById("btnSend"); if(sb){sb.disabled=true; sb.style.opacity="0.4"; sb.textContent="請先揀一項";}
+}
+function pickTunnelVal(v){
+  if(!window._tunnelMode) return;
+  if(!Array.isArray(window._tunnelPicks)) window._tunnelPicks=[];
+  // 372b: 雙蛋唔變, 照舊
+  if(window._tunnelMode==="uber通行費" && v==="uber雙旦"){
+    if(window._tunnelShuangDan){
+      window._tunnelShuangDan=false; window._tunnelSecondPick=null; window._tunnelPick=null; window._tunnelPicks=[]; selected="";
+      ["uber8蚊","uber20蚊","uber28蚊"].forEach(k=>{let b=document.getElementById("tunnelBtn-"+k); if(b){b.style.pointerEvents="auto"; b.style.opacity="1"; b.style.background="#1c1c1e"; b.style.color="#facc15";}});
+      let bd=document.getElementById("tunnelBtn-uber雙旦"); if(bd){bd.style.background="#1c1c1e"; bd.style.color="#facc15";}
+      ["uber25蚊過海","uber25蚊過九龍"].forEach(k=>{let b=document.getElementById("tunnelBtn-"+k); if(b){b.style.background="#1c1c1e"; b.style.color="#facc15";}});
+      let tagEl0=document.getElementById("selectedTagDisplay"); tagEl0.textContent="uber通行費"; tagEl0.style.color="#00ff88";
+      let sb0=document.getElementById("btnSend"); if(sb0){sb0.disabled=true; sb0.style.opacity="0.4"; sb0.textContent="請先揀一項";}
+      return;
+    }
+    window._tunnelShuangDan=true;
+    // 如果之前撳咗8/20/28, 清咗佢; 如果之前有25蚊, 留返嗰粒
+    let keep25=null;
+    if(window._tunnelPicks.includes("uber25蚊過海")) keep25="uber25蚊過海";
+    else if(window._tunnelPicks.includes("uber25蚊過九龍")) keep25="uber25蚊過九龍";
+    else if(window._tunnelPick && ["uber25蚊過海","uber25蚊過九龍"].includes(window._tunnelPick)) keep25=window._tunnelPick;
+    window._tunnelPicks=keep25?[keep25]:[];
+    window._tunnelPick=keep25; window._tunnelSecondPick=null;
+    ["uber8蚊","uber20蚊","uber28蚊"].forEach(k=>{let b=document.getElementById("tunnelBtn-"+k); if(b){b.style.pointerEvents="none"; b.style.opacity="0.3"; b.style.background="#1c1c1e"; b.style.color="#facc15";}});
+    let bd2=document.getElementById("tunnelBtn-uber雙旦"); if(bd2){bd2.style.background="#facc15"; bd2.style.color="#000";}
+    if(keep25){
+      window._tunnelSecondPick=keep25; selected=keep25;
+      let tagEl=document.getElementById("selectedTagDisplay"); tagEl.textContent="uber雙旦 + "+keep25; tagEl.style.color="#00ff88";
+      let sb=document.getElementById("btnSend"); if(sb){sb.disabled=false; sb.style.opacity="1"; sb.textContent="傳送";}
+    } else {
+      let tagEl=document.getElementById("selectedTagDisplay"); tagEl.textContent="uber雙旦 + 請揀 25蚊過海 / 過九龍"; tagEl.style.color="#00ff88";
+      let sb=document.getElementById("btnSend"); if(sb){sb.disabled=true; sb.style.opacity="0.4"; sb.textContent="請揀 25蚊過海 / 過九龍";}
+    }
+    return;
+  }
+  if(window._tunnelMode==="uber通行費" && window._tunnelShuangDan){
+    if(!["uber25蚊過海","uber25蚊過九龍"].includes(v)) return;
+    window._tunnelSecondPick=v; window._tunnelPick=v; selected=v; window._tunnelPicks=[v];
+    ["uber25蚊過海","uber25蚊過九龍"].forEach(k=>{let b=document.getElementById("tunnelBtn-"+k); if(!b) return; if(k===v){b.style.background="#facc15"; b.style.color="#000";}else{b.style.background="#1c1c1e"; b.style.color="#facc15";}});
+    let tagEl=document.getElementById("selectedTagDisplay"); tagEl.textContent="uber雙旦 + "+v; tagEl.style.color="#00ff88";
+    let sb=document.getElementById("btnSend"); if(sb){sb.disabled=false; sb.style.opacity="1"; sb.textContent="傳送";}
+    return;
+  }
+  // 372b: 其他分類, 同一個分類最多撳3粒, 第4粒唔畀撳, 再撳已揀嗰粒就淨係熄返嗰粒, 留返其他, 仲喺嗰一層
+  let idx=window._tunnelPicks.indexOf(v);
+  if(idx!==-1){
+    // 熄燈, 淨係刪嗰粒
+    window._tunnelPicks.splice(idx,1);
+    let bOff=document.getElementById("tunnelBtn-"+v); if(bOff){bOff.style.background="#1c1c1e"; bOff.style.color="#facc15";}
+    if(window._tunnelPicks.length===0){
+      window._tunnelPick=null; selected="";
+      let tagOff=document.getElementById("selectedTagDisplay"); tagOff.textContent=window._tunnelMode; tagOff.style.color="#00ff88";
+      let sbOff=document.getElementById("btnSend"); if(sbOff){sbOff.disabled=true; sbOff.style.opacity="0.4"; sbOff.textContent="請先揀一項";}
+    } else {
+      window._tunnelPick=window._tunnelPicks[0]; selected=window._tunnelPicks[0];
+      let tagOff2=document.getElementById("selectedTagDisplay"); tagOff2.textContent=window._tunnelPicks.join(" + "); tagOff2.style.color="#00ff88";
+      let sbOff2=document.getElementById("btnSend"); if(sbOff2){sbOff2.disabled=false; sbOff2.style.opacity="1"; sbOff2.textContent="傳送";}
+    }
+    return;
+  }
+  if(window._tunnelPicks.length>=3){
+    // 372b: 已經3粒, 第4粒唔畀撳
+    return;
+  }
+  window._tunnelPicks.push(v);
+  window._tunnelPick=window._tunnelPicks[0]; selected=window._tunnelPicks[0];
+  let bOn=document.getElementById("tunnelBtn-"+v); if(bOn){bOn.style.background="#facc15"; bOn.style.color="#000";}
+  let tagOn=document.getElementById("selectedTagDisplay"); tagOn.textContent=window._tunnelPicks.join(" + "); tagOn.style.color="#00ff88";
+  let sbOn=document.getElementById("btnSend"); if(sbOn){sbOn.disabled=false; sbOn.style.opacity="1"; sbOn.textContent="傳送";}
+}
+
+// === 203 升級：B11插頂模式 + 取消次數顯示 ===
+// B欄資料存在 localStorage 的 array，最新喺 index 0 = B11
+function updateCancelCountsDisplay(){
+  // 213改：取消有責/冇責下面留空，唔顯示幾多次
+  let elYou = document.getElementById("a-取消有責");
+  if(elYou) elYou.textContent = "";
+}
+
+function writeUberBExtra(pay, amt){
+  if(!UBER_B_ONLY.includes(pay)) return;
+  let bVal;
+  if(pay==="uber"){ bVal = String(amt||"0").trim(); }
+  else if(pay==="取消有責"){ bVal = "2"; }
+  else{ bVal = String(amt||pay).trim(); }
+  try{updateCancelCountsDisplay();}catch(e){}
+  let d = document.getElementById("date").value;
+  // 籃球日記寫法：fetch POST
+  fetch(BASE, {method:"POST", body:JSON.stringify({action:"writeBTop", amt:bVal, pay:pay, date:d})})
+    .then(r=>r.json()).then(r=>console.log("B write",r)).catch(e=>console.log(e));
+}
+
+function cbWriteB(r){} // fallback
+
+
+let _balToken=0;
+async function updateBalanceDiffs(){
+  let token=++_balToken;
+  let sel=document.getElementById("date"); if(!sel) return;
+  let opts=[...sel.options].map(o=>o.value);
+  let startIdx=opts.indexOf(sel.value); if(startIdx<0) startIdx=0;
+  let found={"東亞":[],"星展":[],"MPF":[]};
+  try{ let c0=window._counts||{}; let s0=c0; ["東亞","星展","MPF"].forEach(k=>{ let v=getDisplayAmount(k, c0); if(Number(v||0)!==0) found[k].push(Number(v)); }); }catch(e){}
+  // 277：一次過問晒舊日，唔逐個等
+  let dates=opts.slice(startIdx+1);
+  let results=await Promise.all(dates.map(d=>fetch(`${BASE}?date=${encodeURIComponent(d)}&_t=${Date.now()}`).then(x=>x.json()).catch(()=>null)));
+  if(token!==_balToken) return;
+  for(let ri=0;ri<results.length;ri++){
+    let r=results[ri]; if(!r) continue;
+    let s=r.counts||{}, c=r.counts||{};
+    ["東亞","星展","MPF"].forEach(k=>{ if(found[k].length<2){ let v=getDisplayAmount(k,c,s); if(Number(v||0)!==0) found[k].push(Number(v)); } });
+    if(["東亞","星展","MPF"].every(k=>found[k].length>=2)) break;
+  }
+  if(token!==_balToken) return;
+  ["東亞","星展","MPF"].forEach(k=>{ let el=document.getElementById("a-"+k+"-diff"); if(!el) return; if(found[k].length<2){ el.textContent="---"; return; } let diff=found[k][0]-found[k][1]; if(diff===0){ el.textContent="一樣"; } else if(diff>0){ el.textContent="▲ $"+Math.abs(diff).toFixed(2); } else{ el.textContent="▼ $"+Math.abs(diff).toFixed(2); } });
+}
+function load(){try{refreshUpdateTime();}catch(e){}if(window._isLoading) return; try{ window._yesterdayTLoaded = false; window._yesterdayT = 0; }catch(e){} window._isLoading=true; setTimeout(()=>{window._isLoading=false;}, 1000);
+let d=document.getElementById("date").value;window._todayS=0;window._gasBuf={};setBtn(true,"連接中...");
+// 籃球日記寫法：fetch
+fetch(`${BASE}?date=${encodeURIComponent(d)}&_t=${Date.now()}`)
+  .then(r=>r.json())
+  .then(r=>{cbMain(r);})
+  .catch(err=>{console.error(err); setBtn(false); alert("讀取失敗:"+err.message);});
+}
+
+function updateCalcDisplays(){let km=Number(window._gasBuf["總公里"]??window._counts?.["總公里"]??window._counts?.["總公里"]??0);let gasMoney=Number(window._gasBuf["氣錢"]??window._counts?.["氣錢"]??window._counts?.["氣錢"]??0);let liter=Number(window._gasBuf["升"]??window._counts?.["升"]??window._counts?.["升"]??0);document.getElementById("a-calc1").textContent=(km>0&&gasMoney>0)?"$"+(gasMoney/km).toFixed(2):"-";document.getElementById("a-calc2").textContent=(liter>0&&km>0)?(km/liter).toFixed(2):"-";}
+function setTFromAV(v){ try{ let n=Number(v||0); document.getElementById("vT").textContent = isNaN(n) ? "-" : (n===0?"0":n.toString()); }catch(e){} }
+// 350: P Q R S 用黄字逻辑，直接用合併database counts 計嚟顯示，T 唔郁
+function recalcTotal(){let ct=window._counts||{};let P=(Number(ct["uber25蚊過海"]||0)+Number(ct["uber25蚊過九龍"]||0))*25+Number(ct["uber8蚊"]||0)*8+Number(ct["uber20蚊"]||0)*20+Number(ct["uber28蚊"]||0)*28;let R=(Number(ct["25蚊過海"]||0)+Number(ct["25蚊過九龍"]||0))*25+Number(ct["8蚊"]||0)*8+Number(ct["20蚊"]||0)*20+Number(ct["28蚊"]||0)*28;let S=P+R;document.getElementById("vP").textContent=P;document.getElementById("vQ").textContent=P+Number(ct["uber16蚊停車場"]||0)*16;document.getElementById("vR").textContent=R;document.getElementById("vS").textContent=S;window._todayS=S;let uberShuangDan = Number(ct["uber雙旦"]||0)*25;let parking16 = Number(ct["16蚊停車場"]||0)*16;document.getElementById("total").textContent="$"+(Number(window._grossTotal||0)-R-parking16+uberShuangDan).toFixed(2);document.getElementById("deductInfo").textContent="-"+R+"+"+uberShuangDan+"-"+parking16;}
+function finishAndBounce(){
+  let shouldAutoUber = window._autoPickUberAfter;
+  window._autoPickUberAfter=false;
+  let nextPick = window._autoPickNextAfter || null;
+  window._autoPickNextAfter=null;
+  setBottomFixed(false);
+  hideBottomInput();
+  setBtn(false);
+  let tagEl = document.getElementById("selectedTagDisplay");
+  if(tagEl){ tagEl.textContent = "未選"; tagEl.style.color = "#facc15"; }
+  if(lastPickedId){let el=document.getElementById(lastPickedId);document.querySelectorAll(".card").forEach(c=>{if(!c.classList.contains("no-click"))c.classList.remove("active");});selected="";lastPickedId="";}
+  if(shouldAutoUber){
+    setTimeout(()=>{
+      try{ pick("uber"); }catch(e){}
+    }, 350);
+  }
+  if(nextPick){
+    setTimeout(()=>{
+      try{ pick(nextPick); }catch(e){}
+    }, 350);
+  }
+}
+
+
+function getJiaozuWeekRange(){try{let v=document.getElementById("date")?document.getElementById("date").value:"";if(!v)return"";let a=v.split("-");let y=2000+Number(a[0]),m=Number(a[1]),d=Number(a[2]);let dt=new Date(y,m-1,d);let off=(dt.getDay()+6)%7;let mon=new Date(dt);mon.setDate(dt.getDate()-off);let end=new Date(dt);if(mon.getTime()===end.getTime())return String(mon.getDate());if(mon.getMonth()===end.getMonth()&&mon.getFullYear()===end.getFullYear())return mon.getDate()+"-"+end.getDate();let mend=new Date(mon.getFullYear(),mon.getMonth()+1,0).getDate();let left=(mon.getDate()===mend)?String(mon.getDate()):mon.getDate()+"-"+mend;let right=(end.getDate()===1)?"1":"1-"+end.getDate();return left+" "+right;}catch(e){return"";}}
+
+// 275修正：刪易通行黃字寫錢舊程序，開App唔再閃$0.00；每日新欠用AU(46)（只改呢格，其他唔郁）
+// 來源：過去7日（含今日）Excel AU(46)=每日新欠、AY(50)=每日已交；Excel/Apps Script唔改
+// 計法：先舊後新FIFO扣，扣到0嗰日唔顯示，淨返有數嗰啲日先顯示；跨月分開寫，例如 28-31 1-2
+let _ytxToken=0;
+function _ytxParseDateStr(v){let a=String(v||'').split('-');let y=2000+Number(a[0]||0);let m=Number(a[1]||1)-1;let d=Number(a[2]||1);return new Date(y,m,d);}
+function _ytxFmtDate(d){let y=String(d.getFullYear()).slice(-2);let m=String(d.getMonth()+1).padStart(2,'0');let dd=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+dd;}
+function _ytxFormatDebtDates(dates){
+  if(!dates||!dates.length) return '已清';
+  // dates 已由舊到新排好；先按連續日分組，再按月份切開
+  let groups=[];let cur=[dates[0]];
+  for(let i=1;i<dates.length;i++){let prev=dates[i-1];let curD=dates[i];let diff=Math.round((curD-prev)/86400000);if(diff===1){cur.push(curD);}else{groups.push(cur);cur=[curD];}}
+  groups.push(cur);
+  let parts=[];
+  groups.forEach(g=>{
+    // 按月份切
+    let seg=[g[0]];
+    for(let i=1;i<g.length;i++){if(g[i].getMonth()!==g[i-1].getMonth()||g[i].getFullYear()!==g[i-1].getFullYear()){parts.push(seg);seg=[g[i]];}else{seg.push(g[i]);}}
+    parts.push(seg);
+  });
+  return parts.map(seg=>{
+    if(seg.length===1) return String(seg[0].getDate());
+    return seg[0].getDate()+'-'+seg[seg.length-1].getDate();
+  }).join(' ');
+}
+async function updateYiTongXingDates(){
+  let el=document.getElementById('a-yitongxing-app');if(!el) return;
+  let sel=document.getElementById('date')?document.getElementById('date').value:'';
+  if(!sel) return;
+  let token=++_ytxToken;
+  let base=_ytxParseDateStr(sel);
+  // 過去7日（含今日），由舊到新
+  let days=[];
+  for(let i=6;i>=0;i--){let d=new Date(base);d.setDate(d.getDate()-i);days.push(d);}
+  try{
+    let rows=await Promise.all(days.map(async d=>{
+      let ds=_ytxFmtDate(d);
+      try{
+        let res=await fetch(`${BASE}?date=${encodeURIComponent(ds)}&_t=${Date.now()}`);
+        let r=await res.json();
+        let fr=r.fullRow||[];
+        let aw=Number(fr[46]||0);if(isNaN(aw)) aw=0;
+        let ay=Number(fr[50]||0);if(isNaN(ay)) ay=0;
+        return {date:d,aw:aw,ay:ay};
+      }catch(e){return {date:d,aw:0,ay:0};}
+    }));
+    if(token!==_ytxToken) return;
+try{let liveS=window._todayLiveS;let liveAY=window._todayLiveAY;if(liveS!=null&&liveAY!=null){rows.forEach(function(row){if(row.date&&base&&row.date.getFullYear()===base.getFullYear()&&row.date.getMonth()===base.getMonth()&&row.date.getDate()===base.getDate()){row.aw=Number(liveS||0);row.ay=Number(liveAY||0);}});}}catch(e){}
+    // FIFO：先舊後新扣
+    let queue=[];
+    rows.forEach(row=>{
+      if(row.aw>0) queue.push({date:row.date,remain:row.aw});
+      let pay=row.ay;
+      while(pay>0&&queue.length){
+        let take=Math.min(queue[0].remain,pay);
+        queue[0].remain-=take;pay-=take;
+        if(queue[0].remain<=0.005) queue.shift();
+      }
+    });
+    let remainDates=queue.filter(q=>q.remain>0.005).map(q=>q.date);
+    el.textContent=_ytxFormatDebtDates(remainDates);
+  }catch(e){console.log('ytx err',e);}
+}
+function cbMain(r){
+  let counts=r.counts||{};
+  window._counts=counts; window._grossTotal=calcTurnover(counts);
+  INCOME.forEach(p=>{
+    if(p==="取消有責") return;
+    let el=document.getElementById("a-"+p);
+    if(el){
+      let amt = getDisplayAmount(p, counts);
+      if(amt===0) amt = Number(counts[p]||0);
+      el.textContent="$"+Number(amt).toFixed(2);
+    }
+  });
+  
+  // 263新增：B欄排名顯示 - 只顯示2，黃字，冇就留空，自動調大細
+  try{
+    let bList = r.bList || r.bData || [];
+    let ranks = [];
+    for(let i=0;i<bList.length;i++){
+      let v = String(bList[i]||"").trim();
+      if(v==="2" || v==="2.0" || v==2){
+        ranks.push(i+1); // B11=1
+      }
+    }
+    let elRank = document.getElementById("a-b2rank");
+    if(elRank){
+      if(ranks.length===0){
+        elRank.textContent="";
+      }else{
+        elRank.textContent = ranks.join(" ");
+        if(ranks.length<=3) elRank.style.fontSize="24px";
+        else if(ranks.length<=6) elRank.style.fontSize="18px";
+        else elRank.style.fontSize="14px";
+      }
+    }
+  }catch(e){ console.log("b2rank err", e); }
+
+
+  // 354c: 藍字改用 ss 公式，HTML 自己計，唔再用 fullRow。Uber、FPS/hsbcss、易通行唔郁，留返舊寫法
+  try{
+    let ySS = r.yesterdaySS || null;
+    let C = counts || {};
+    let N = function(k){ let v = Number(C[k]||0); return isNaN(v)?0:v; };
+    let Y = function(k){ if(!ySS) return 0; let v = Number(ySS[k]||0); return isNaN(v)?0:v; };
+    let ssVal = function(pay){
+      if(!ySS) return null;
+      if(pay==="八達通") return Y("八達通ss") + N("八達通") + N("uber八達通") - N("八達通使用");
+      if(pay==="八達通使用") return Y("八達通ss") + N("八達通") + N("uber八達通") - N("八達通使用"); // 372d: 藍字同上面八達通一樣
+      if(pay==="支付寶" || pay==="支付寶---使用") return Y("支付寶ss") + N("支付寶") + N("支付寶---增值") - N("支付寶---使用") + N("uber支付寶");
+      if(pay==="Wonderpay") return Y("Wonderpayss") + N("Wonderpay") - N("Wonderpay使用");
+      if(pay==="滴滴") return Y("滴滴ss") + N("滴滴") - N("滴滴使用");
+      if(pay==="的神") return Y("的神ss") + N("的神") - N("的神使用");
+      if(pay==="手機八達通---使用") return Y("手機八達通ss") + N("手機八達通---增值") - N("手機八達通---使用") - N("泊車---手機八達通");
+      if(pay==="八達通錢包---使用") return Y("八達通錢包ss") + N("八達通錢包---增值") - N("八達通錢包---使用") - N("泊車---HKeMeter");
+      if(pay==="八達通卡---使用") return Y("八達通卡ss") + N("八達通卡---增值") - N("八達通卡---使用") - N("泊車---卡") - (N("uber16蚊停車場") + N("16蚊停車場")) * 16;
+      if(pay==="交租") return Y("租金ss") + N("租金") - N("交租") + N("代付") + N("扣租");
+      if(pay==="uber"){
+        let isMon = false;
+        try{
+          let dStr = (r && r.date) || (document.getElementById("date") ? document.getElementById("date").value : "");
+          let parts = String(dStr||"").split("-");
+          if(parts.length===3){
+            let dt = new Date(2000+Number(parts[0]), Number(parts[1])-1, Number(parts[2]));
+            if(dt.getDay()===1) isMon = true;
+          }
+        }catch(e){}
+        let qv = 0;
+        try{ qv = calcPQRS(C).Q; }catch(e){ qv = 0; }
+        let uberPart = N("uber") - N("uber支付寶") - N("uber八達通") - N("uber現金") + qv + N("uber雙旦") * 25;
+        if(isMon) return 0 + uberPart;
+        return Y("uberss") + uberPart;
+      }
+      if(pay==="FPS") return Y("hsbcss") + N("HSBC---收入") - N("HSBC---支出") + N("自動轉帳") - N("抄牌") * 400 - N("交租");
+      return null;
+    };
+    for(let pay in BLUE_CFG){
+      let cfg=BLUE_CFG[pay];
+      let el=document.getElementById(cfg.id);
+      if(!el) continue;
+      if(pay==="交租"){try{let mv=ssVal(pay);let topEl=document.getElementById("a-交租");if(topEl) topEl.textContent="$"+Number(mv||0).toFixed(2);el.textContent=getJiaozuWeekRange();}catch(e){}continue;}
+      if(pay==="易通行交欠款"){try{let yT=Number((r&&(r.yesterdayT??r.yesterdayAV))??window._yesterdayT??0);if(isNaN(yT)) yT=0;let money=calcT(counts,yT);let topEl=document.getElementById("a-易通行交欠款");if(topEl) topEl.textContent="$"+Number(money||0).toFixed(2);}catch(e){}continue;}
+      let v = ssVal(pay);
+      if(v===null){
+        let idx=cfg.col;
+        let val=null;
+        if(r.fullRow && r.fullRow.length>idx) val=r.fullRow[idx];
+        if(cfg.mApp && r.mApp!==undefined && r.mApp!=="") val=r.mApp;
+        if(val===""||val==null) val=0;
+        let n=Number(val);
+        el.textContent=isNaN(n)?String(val):"$"+(Math.abs(n)<0.005?0:n).toFixed(2);
+      }else{
+        el.textContent="$"+(Math.abs(Number(v))<0.005?0:Number(v)).toFixed(2);
+      }
+    }
+  }catch(e){ console.log("blue err", e); }
+
+  try{let _uy=document.getElementById("a-uber"),_uy2=document.getElementById("a-uber2");if(_uy&&_uy2)_uy2.textContent=_uy.textContent;let _ub=document.getElementById("a-uber-app"),_ub2=document.getElementById("a-uber-app2");if(_ub&&_ub2)_ub2.textContent=_ub.textContent;[["a-uber","bb-uberYellow"],["a-uber-app","bb-uber"],["a-octopus-app","bb-octopus"],["a-alipayUse-app","bb-alipay"],["a-mobileOct-app","bb-mobileOct"],["a-octWallet-app","bb-octWallet"],["a-octCard-app","bb-octCard"],["a-fps-app","bb-hsbc"],["a-octWallet-app","a-parkHke-app"],["a-octCard-app","a-parkCard-app"],["a-mobileOct-app","a-parkMob-app"],["a-fps-app","a-hsbcBank-app"],["a-fps-app","a-hsbcEpay-app"]].forEach(pr=>{let _s=document.getElementById(pr[0]),_d=document.getElementById(pr[1]);if(_s&&_d)_d.textContent=_s.textContent;});}catch(e){}
+  try{updateCancelCountsDisplay();}catch(e){}
+  try{MULTIPLIER_CARDS.forEach(k=>{let el=document.getElementById("a-"+k);if(el)el.textContent="";});}catch(e){}
+  // 5.1鎖死1，傳送後清標記
+  if(window._pendingMultiplierInc){
+    let info = window._pendingMultiplierInc;
+    let cntEl = document.getElementById("a-"+info.key);
+    if(cntEl) cntEl.textContent = "";
+    window._pendingMultiplierInc=null;
+    window._activeMultiplierKey=null;
+  }
+
+
+  [...TUNNEL,...EXPENSE].forEach(p=>{
+  if(!p) return;
+  if(MULTIPLIER_CARDS.includes(p)) return;
+  let el=document.getElementById("a-"+p);
+  if(!el) return;
+  if(p==="交租"){return;}
+  if(p==="易通行交欠款"){return;}
+  let amt = getDisplayAmount(p, counts);
+  if(amt===0) amt = counts[p]??0;
+  el.textContent=fmt(p,amt);
+});
+  try{ let _h1=document.getElementById("a-HSBC---支出"); let _h2=document.getElementById("a2-HSBC---支出"); if(_h1&&_h2)_h2.textContent=_h1.textContent; }catch(e){}
+  try{ ["東亞","星展","MPF"].forEach(p=>{ let el=document.getElementById("a-"+p); if(el){ let amt=getDisplayAmount(p, counts); if(amt===0) amt=counts[p]??0; el.textContent=(Number(amt||0)===0)?"---":fmt(p,amt); } }); updateBalanceDiffs(); }catch(e){ console.log("balance diff err", e); }
+  GAS.forEach(p=>{let el=document.getElementById("a-"+p);if(!el)return;let v=(window._gasBuf[p]!=null? window._gasBuf[p] : (counts[p]?? 0));el.textContent=fmt(p,v);});
+  window._l3=r.list||[];
+
+  // 352a: 周成個重新寫，唔再用舊嗰個今日 D，改用昨日 D 一次過攞埋，HTML 自己計。月、淨唔郁，照舊。
+  try{
+    window._yesterdayD = Number(r.yesterdayD ?? r.yesterdayWeekly ?? 0);
+    if(isNaN(window._yesterdayD)) window._yesterdayD = 0;
+    var dStr2 = document.getElementById("date") ? document.getElementById("date").value : "";
+    var weekVal = calcWeekly(counts, window._yesterdayD, dStr2);
+    window._todayD = weekVal;
+    document.getElementById("valD").textContent = "$" + Number(weekVal || 0).toFixed(2);
+  }catch(e){ document.getElementById("valD").textContent = "$" + Number(0).toFixed(2); }
+  // 352b: 月成個重新寫，唔再用舊嗰個今日 E，改用昨日 E 一次過攞埋，HTML 自己計。淨唔郁，照舊。
+  try{
+    window._yesterdayE = Number(r.yesterdayE ?? r.yesterdayMonthly ?? 0);
+    if(isNaN(window._yesterdayE)) window._yesterdayE = 0;
+    var dStrE = document.getElementById("date") ? document.getElementById("date").value : "";
+    var monthVal = calcMonthly(counts, window._yesterdayE, dStrE);
+    window._todayE = monthVal;
+    document.getElementById("valE").textContent = "$" + Number(monthVal || 0).toFixed(2);
+  }catch(e){ document.getElementById("valE").textContent = "$" + Number(0).toFixed(2); }
+  // 352c: 淨成個重新寫，唔再用舊嗰個今日 F，改用昨日 F 一次過攞埋，HTML 自己計。租金都係 HTML 做，唔用 Apps Script 計數。
+  try{
+    window._yesterdayF = Number(r.yesterdayF ?? r.yesterdayNet ?? 0);
+    if(isNaN(window._yesterdayF)) window._yesterdayF = 0;
+    window._yesterdayRent = Number(r.yesterdayRent ?? r.yesterdayAW ?? 0);
+    if(isNaN(window._yesterdayRent)) window._yesterdayRent = 0;
+    var dStrF = document.getElementById("date") ? document.getElementById("date").value : "";
+    var listF = r.list || window._l3 || [];
+    var latestRent = getLatestRentFromList(listF);
+    if(latestRent==null){
+      var cRent = Number((counts||{})["租金"]||0);
+      if(!isNaN(cRent) && cRent!==0) latestRent = cRent;
+    }
+    if(latestRent==null || latestRent===0){
+      if(window._yesterdayRent && window._yesterdayRent!==0){
+        var autoDate = dStrF;
+        var autoKey = "rentAuto_"+autoDate;
+        if(!window._rentAutoSent || window._rentAutoSent!==autoKey){
+          window._rentAutoSent = autoKey;
+          window._todayAW = window._yesterdayRent;
+          (function(){
+            try{
+              fetch(BASE,{method:"POST", body:JSON.stringify({action:"add", date:autoDate, pay:"租金", amt:String(window._yesterdayRent)})})
+              .then(function(res){ return res.json(); })
+              .then(function(data2){ try{ window._skipAutoWriteRow = true; cbMain(data2); window._skipAutoWriteRow = false; }catch(e){} })
+              .catch(function(){});
+            }catch(e){}
+          })();
+          latestRent = window._yesterdayRent;
+        } else { latestRent = 0; }
+      } else { latestRent = 0; }
+    }
+    window._todayAW = Number(latestRent||0);
+    if(isNaN(window._todayAW)) window._todayAW = 0;
+    try{
+      var rentEl = document.getElementById("a-租金");
+      if(rentEl) rentEl.textContent = "$" + Number(window._todayAW||0).toFixed(2);
+    }catch(e){}
+    var netVal = calcNet(counts, window._yesterdayF, dStrF, window._todayAW);
+    window._todayF = netVal;
+    document.getElementById("valF").textContent = "$" + Number(netVal || 0).toFixed(2);
+  }catch(e){ document.getElementById("valF").textContent = "$" + Number(0).toFixed(2); }
+  // 373h: 星期一跟自動租金一齊,尋日uberss自動入uber使用,隔800ms入HSBC---收入,分開紅色顯示,今日已有數唔重複
+  try{
+    var _dParts=String(dStrF||"").split("-");
+    var _isMon=false;
+    if(_dParts.length===3){ var _dt=new Date(2000+Number(_dParts[0]),Number(_dParts[1])-1,Number(_dParts[2])); if(_dt.getDay()===1) _isMon=true; }
+    var _uberSS=Number((r.yesterdaySS||{})["uberss"]||0);
+    var _todayUberUse=Number((counts||{})["uber使用"]||0);
+    if(_isMon && _uberSS>0 && !_todayUberUse && window._uberAutoSent!==dStrF){
+      window._uberAutoSent=dStrF;
+      (async function(){
+        try{
+          var res1=await fetch(BASE,{method:"POST", body:JSON.stringify({action:"add", date:dStrF, pay:"uber使用", amt:String(_uberSS)})});
+          var data1=await res1.json();
+          try{ window._skipAutoWriteRow=true; cbMain(data1); window._skipAutoWriteRow=false; }catch(e){}
+          await new Promise(function(rr){ setTimeout(rr,800); });
+          var res2=await fetch(BASE,{method:"POST", body:JSON.stringify({action:"add", date:dStrF, pay:"HSBC---收入", amt:String(_uberSS)})});
+          var data2=await res2.json();
+          try{ window._skipAutoWriteRow=true; cbMain(data2); window._skipAutoWriteRow=false; }catch(e){}
+        }catch(e){}
+      })();
+    }
+  }catch(e){}
+  // 266新增：右邊藍色總和 - 只計圈住10個
+  try{
+    const CIRCLED_BLUE_KEYS=["uber","八達通","支付寶","Wonderpay","FPS","滴滴","的神","手機八達通---使用","八達通卡---使用","八達通錢包---使用"];
+    let blueSum=0;
+    CIRCLED_BLUE_KEYS.forEach(k=>{
+      let cfg=BLUE_CFG[k];
+      if(!cfg) return;
+      let v=null;
+      if(r.fullRow && r.fullRow.length>cfg.col) v=r.fullRow[cfg.col];
+      if(cfg.mApp && r.mApp!==undefined && r.mApp!=="") v=r.mApp;
+      if(k==="uber" && r.mApp) v=r.mApp;
+      let n=Number(v||0);
+      if(!isNaN(n)) blueSum+=n;
+    });
+    // 如果 fullRow 無，fallback 用畫面上藍字
+    if(blueSum===0){
+      CIRCLED_BLUE_KEYS.forEach(k=>{
+        let cfg=BLUE_CFG[k];
+        if(!cfg) return;
+        let el=document.getElementById(cfg.id);
+        if(el){
+          let txt=(el.textContent||"").replace("$","").replace(",","").trim();
+          let n=Number(txt);
+          if(!isNaN(n)) blueSum+=n;
+        }
+      });
+    }
+    let elBlue=document.getElementById("valBlueSum");
+    if(elBlue) elBlue.textContent="$"+blueSum.toFixed(2);
+  }catch(e){ console.log("blue sum err", e); }
+  try{try{let liveS2=0;try{liveS2=calcPQRS(counts).S;}catch(e){liveS2=0;}window._todayLiveS=Number(liveS2||0);window._todayLiveAY=Number((counts||{})["易通行交欠款"]||0);}catch(e){}updateYiTongXingDates();}catch(e){}
+  // 351a: 一次過攞埋尋日數，第一次回應已經有 r.yesterdayT，唔使問第二次，即刻計 T
+  try{
+    if(r.yesterdayT!=null || r.yesterdayAV!=null){
+      window._yesterdayT = Number(r.yesterdayT ?? r.yesterdayAV ?? 0);
+      window._yesterdayTLoaded = true;
+      setTFromAV(calcT(counts, window._yesterdayT));
+    } else {
+      setTFromAV(r.t ?? r.av ?? 0);
+    }
+  }catch(e){ setTFromAV(r.t ?? r.av ?? 0); }
+
+  recalcTotal(); updateCalcDisplays(); render(); finishAndBounce();
+}
+function render(){let l3=window._l3||[];if(!l3.length){document.getElementById("list").innerHTML='<div class="triple-list"><div class="triple-col"><div class="col-title">入帳</div><div style="color:#444;font-size:12px;text-align:center">無紀錄</div></div><div class="triple-col"><div class="col-title">隧道</div><div style="color:#444;font-size:12px;text-align:center">無紀錄</div></div><div class="triple-col"><div class="col-title">支出</div><div style="color:#444;font-size:12px;text-align:center">無紀錄</div></div></div>';return;}let incomeList = l3.filter(r=> INCOME.includes(r.pay));let tunnelList = l3.filter(r=> TUNNEL_ALL.includes(r.pay));let expenseList = l3.filter(r=> EXPENSE.includes(r.pay) || ["uber使用","八達通使用","支付寶---使用","Wonderpay使用","滴滴使用","的神使用","八達通錢包---使用"].includes(r.pay) || GAS.includes(r.pay) || r.pay==="手機八達通---使用" || r.pay==="手機八達通---使用" || r.pay==="八達通卡使用" || r.pay==="八達通卡---使用");let mk = (arr)=>{if(!arr.length) return '<div style="color:#333;font-size:11px;text-align:center;padding:10px 0">-</div>';return arr.map(r=>{if(r.pay==="T") return '<div class="row" style="color:#ff5555"><span>T結存</span><span>'+r.amt+'</span></div>';if(GAS.includes(r.pay)) return '<div class="row" style="color:#7dd3fc"><span>'+r.pay+'</span><span>'+fmt(r.pay,r.amt)+'</span></div>';return '<div class="row"><span>'+r.pay+'</span><span>'+((r.pay==="uber使用"||r.pay==="HSBC---收入")?Number(r.amt||0).toFixed(2):r.amt)+'</span></div>';}).join("");};document.getElementById("list").innerHTML='<div class="triple-list"><div class="triple-col"><div class="col-title">入帳</div>'+mk(incomeList)+'</div><div class="triple-col"><div class="col-title">隧道</div>'+mk(tunnelList)+'</div><div class="triple-col"><div class="col-title">支出</div>'+mk(expenseList)+'</div></div>';}
+function clearJsonp(id){ /* 已改 fetch，無需 JSONP */ }
+
+function doAdd(){if(isSending) return;
+   if(window._uberMode && ["uber現金","uber八達通","uber支付寶"].includes(selected)){ let a1=document.getElementById("amount"),a2=document.getElementById("amount2"),v1=a1?a1.value.trim():"",v2=a2?a2.value.trim():"",dU=document.getElementById("date").value,payU=selected; if(!v1||isNaN(Number(v1))){alert("請輸入"+payU+"金額");return;} if(window._uberStep!==2){ window._uberStep=2; let ab4=document.getElementById("amtBox2"); if(ab4)ab4.style.display=""; let tg=document.getElementById("selectedTagDisplay"); if(tg){tg.textContent="請輸入uber";tg.style.color="#00ff88";} setTimeout(()=>{try{a2.focus();}catch(e){}},100); return; } if(!v2||isNaN(Number(v2))){alert("請輸入uber金額");return;} showLastInput(v2); try{startButtonMarquee();}catch(e){} (async()=>{ try{ setBtn(true,"寫入 1/2..."); let r1=await fetch(BASE,{method:"POST",body:JSON.stringify({action:"add",date:dU,pay:payU,amt:v1})}); await r1.json(); setBtn(true,"寫入 2/2..."); await new Promise(r=>setTimeout(r,800)); try{writeUberBExtra("uber",v2);}catch(e){} let r2=await fetch(BASE,{method:"POST",body:JSON.stringify({action:"add",date:dU,pay:"uber",amt:v2})}); let lastData=await r2.json(); try{stopButtonMarquee();}catch(e){} window._skipAutoWriteRow=true; try{cbMain(lastData);}catch(e){} window._skipAutoWriteRow=false; }catch(e){ alert("傳送失敗:"+e.message); try{stopButtonMarquee();}catch(e2){} } setBtn(false); hideUber(); document.querySelectorAll(".card").forEach(c=>c.classList.remove("active")); selected=""; lastPickedId=""; document.getElementById("selectedTagDisplay").textContent="未選"; try{document.getElementById("amount").value="";document.getElementById("amount2").value="";}catch(e){} hideBottomInput(); })(); return; }
+   if(window._transferMode){ let amtEl1=document.getElementById("amount"), amt1=(amtEl1?amtEl1.value.trim():""), d1=document.getElementById("date").value; if(!window._transferLeft||!window._transferRight){ alert("請先揀左右各一粒"); return; } let n1=Number(amt1); if(!amt1||isNaN(n1)||n1<=0){ alert("請輸入金額"); return; } showLastInput(amt1); let writes1=[window._transferLeft, window._transferRight]; (async()=>{ try{ setBtn(true,"寫入 1/2..."); let lastData1=null; for(let i=0;i<writes1.length;i++){ if(i>0){ setBtn(true,"寫入 "+(i+1)+"/2..."); await new Promise(r=>setTimeout(r,800)); } let res1=await fetch(BASE,{method:"POST", body:JSON.stringify({action:"add", date:d1, pay:writes1[i], amt:String(n1)})}); lastData1=await res1.json(); } if(lastData1) cbMain(lastData1); }catch(e){ alert(e.message); } try{ stopButtonMarquee(); }catch(e){} setBtn(false); amtEl1.value=""; cancelTransferAll(); })(); return; }
+   // 372d: 增值傳送 - 左使用,右增值,現金只寫右,其他用處只寫左,兩邊就隔800ms
+   if(window._topupMode){ let amtEl0=document.getElementById("amount"), amt0=(amtEl0?amtEl0.value.trim():""), d0=document.getElementById("date").value; if(!window._topupLeft||!window._topupRight){ alert("請先揀左右各一粒"); return; } if(window._topupLeft==="現金"&&window._topupRight==="其他用處"){ return; } let n0=Number(amt0); if(!amt0||isNaN(n0)||n0<=0){ alert("請輸入金額"); return; } let writes=[]; if(window._topupLeft==="現金"){ writes=[window._topupRight]; } else if(window._topupRight==="其他用處"){ writes=[window._topupLeft]; } else { writes=[window._topupLeft, window._topupRight]; } showLastInput(amt0); (async()=>{ try{ setBtn(true,"寫入 1/"+writes.length+"..."); let lastData=null; for(let i=0;i<writes.length;i++){ if(i>0){ setBtn(true,"寫入 "+(i+1)+"/"+writes.length+"..."); await new Promise(r=>setTimeout(r,800)); } let resX=await fetch(BASE,{method:"POST", body:JSON.stringify({action:"add", date:d0, pay:writes[i], amt:String(n0)})}); lastData=await resX.json(); topupUpdateYellow(writes[i], n0); } try{ stopButtonMarquee(); }catch(e){} window._skipAutoWriteRow=true; try{ if(lastData) cbMain(lastData); }catch(e){} window._skipAutoWriteRow=false; }catch(e){ alert("傳送失敗:"+e.message); } setBtn(false); hideTopupSelector(); hideCollect(); hideBank(); hideEpay(); document.querySelectorAll(".card").forEach(c=>c.classList.remove("active")); selected=""; lastPickedId=""; document.getElementById("selectedTagDisplay").textContent="未選"; try{ document.getElementById("amount").value=""; }catch(e){} hideBottomInput(); })(); return; }let amtEl=document.getElementById("amount"), amt=amtEl.value.trim(), d=document.getElementById("date").value;if(!selected){alert("揀分類先");return;}
+// 350b: 入帳/支出/隧道唔顯示左上角
+try{ startButtonMarquee(); }catch(e){}if(UBER_B_ONLY.includes(selected)){
+  try{ writeUberBExtra(selected, amt|| (selected==="取消有責"?"2":"0") ); }catch(e){ console.log(e); }
+}
+  if(window._tunnelMode && Array.isArray(window._tunnelPicks) && window._tunnelPicks.length===1){ selected=window._tunnelPicks[0]; window._tunnelPick=window._tunnelPicks[0]; }
+  if(window._tunnelMode && !window._tunnelPick){ alert("請先揀一項"); return; }
+  // 372b: 其他分類多選, 逐個寫, 中間隔800ms, 同雙蛋一樣, 最多3粒
+  if(window._tunnelMode && !window._tunnelShuangDan && Array.isArray(window._tunnelPicks) && window._tunnelPicks.length>1){
+    showLastInput(1); let picks=window._tunnelPicks.slice(); let d2=document.getElementById("date").value;
+    (async ()=>{ try{
+      let lastData=null;
+      for(let i=0;i<picks.length;i++){
+        setBtn(true,"寫入 "+(i+1)+"/"+picks.length+"...");
+        if(i>0) await new Promise(r=>setTimeout(r, 800));
+        const resX = await fetch(BASE,{method:"POST", body:JSON.stringify({action:"add", date:d2, pay:picks[i], amt:"1"})});
+        lastData = await resX.json();
+      }
+      try{ stopButtonMarquee(); }catch(e){}
+      window._skipAutoWriteRow = true;
+      try{ cbMain(lastData); }catch(e){}
+      window._skipAutoWriteRow = false;
+    }catch(e){ alert("傳送失敗:"+e.message); }
+    setBtn(false); hideTunnelSelector(); window._tunnelPicks=[]; window._tunnelPick=null;
+    document.querySelectorAll(".card").forEach(c=>c.classList.remove("active")); selected=""; lastPickedId=""; document.getElementById("selectedTagDisplay").textContent="未選";
+    })();
+    return;
+  }
+  if(window._tunnelMode==="uber通行費" && window._tunnelShuangDan && window._tunnelSecondPick){
+    // 雙蛋雙寫：兩個一齊寫去合併database，之後讀3個寫3格
+    showLastInput(1); let secondPay=window._tunnelSecondPick; let d2=document.getElementById("date").value;
+    setBtn(true,"寫入 1/2...");
+    (async ()=>{ try{
+      await fetch(BASE,{method:"POST", body:JSON.stringify({action:"add", date:d2, pay:"uber雙旦", amt:"1"})});
+      setBtn(true,"寫入 2/2...");
+      await new Promise(r=>setTimeout(r, 800));
+      const res2 = await fetch(BASE,{method:"POST", body:JSON.stringify({action:"add", date:d2, pay:secondPay, amt:"1"})});
+      const data2 = await res2.json();
+      // 350b: 雙旦唔顯示左上角
+      try{ stopButtonMarquee(); }catch(e){}
+      window._skipAutoWriteRow = true;
+      try{ cbMain(data2); }catch(e){}
+      window._skipAutoWriteRow = false;
+      // 350: 雙旦都唔即刻寫，靠 refresh 寫 55 格
+      // 350b: 雙旦唔顯示左上角
+    }catch(e){ alert("傳送失敗:"+e.message); }
+    setBtn(false); hideTunnelSelector(); window._tunnelShuangDan=false; window._tunnelSecondPick=null;
+    document.querySelectorAll(".card").forEach(c=>c.classList.remove("active")); selected=""; lastPickedId=""; document.getElementById("selectedTagDisplay").textContent="未選";
+    })();
+    return;
+  }
+  if(window._activeMultiplierKey){
+    let countInput = 1;
+    let unit = window._activeMultiplierVal||5.1;
+    let finalAmt = countInput * unit;
+    showLastInput(finalAmt); window._pendingMultiplierInc = {key: window._activeMultiplierKey, count: countInput};
+    setBtn(true,"傳送中... "+unit+"x"+countInput);
+    (async ()=>{
+      try{
+        const res = await fetch(BASE,{method:"POST", body:JSON.stringify({action:"add", date:d, pay:"手機八達通---使用", amt:finalAmt})});
+        const data = await res.json();
+        cbMain(data);
+      }catch(e){alert(e.message);}
+      try{ stopButtonMarquee(); }catch(e){}
+      window._epayMode=false; window._activeMultiplierKey=null;
+      let _eb=document.getElementById("epayBox"); if(_eb)_eb.style.display="none";
+      ["5.1","5.3","5.4"].forEach(k=>{let b=document.getElementById("c-"+k); if(b){b.style.background="";b.style.color="";b.classList.remove("active");b.classList.remove("saving");}});
+      EPAY_ORDER.forEach(k=>{let b=document.getElementById(k==="HSBC---支出"?"c2-"+k:"c-"+k); if(b)b.style.display="";});
+      let _ab2=document.getElementById("amtBox"); if(_ab2){_ab2.style.display="";_ab2.style.opacity="1";}
+      setBtn(false);
+      amtEl.value="";
+      
+    })();
+    return;
+  }
+
+if(selected==="氣錢"){
+  if(!amt||isNaN(Number(amt))){alert("請輸入氣錢");return;}
+  window._pendingGasMoney=amt; showLastInput(amt);
+  try{ stopButtonMarquee(); }catch(e){}
+  amtEl.value=""; setBtn(false);
+  setTimeout(()=>{ try{ pick("升"); }catch(e){} },350);
+  return;
+}
+if(selected==="升" && window._pendingGasMoney!=null){
+  if(!amt||isNaN(Number(amt))){alert("請輸入升");return;}
+  let gasAmt=window._pendingGasMoney; window._pendingGasMoney=null; showLastInput(amt);
+  (async()=>{ try{
+    setBtn(true,"寫入 1/2...");
+    let r1=await fetch(BASE,{method:"POST",body:JSON.stringify({action:"add",date:d,pay:"氣錢",amt:gasAmt})}); await r1.json();
+    setBtn(true,"寫入 2/2...");
+    await new Promise(r=>setTimeout(r,800));
+    let r2=await fetch(BASE,{method:"POST",body:JSON.stringify({action:"add",date:d,pay:"升",amt:amt})}); let lastData=await r2.json();
+    try{stopButtonMarquee();}catch(e){}
+    window._skipAutoWriteRow=true; try{cbMain(lastData);}catch(e){} window._skipAutoWriteRow=false;
+    hideTunnelSelector();
+  }catch(e){alert("傳送失敗:"+e.message); try{stopButtonMarquee();}catch(e2){}}
+  setBtn(false); amtEl.value=""; })();
+  return;
+}
+showLastInput(amt||"1");
+let _needAutoUber = (selected==="uber現金" || selected==="uber八達通" || selected==="uber支付寶");
+if(_needAutoUber) window._autoPickUberAfter=true;
+if(selected==="總公里") window._autoPickNextAfter="氣錢";
+setBtn(true,"傳送中...");
+// 籃球日記寫法：fetch POST
+(async ()=>{
+  try{
+    const res = await fetch(BASE,{method:"POST", body:JSON.stringify({action:"add", date:d, pay:selected, amt:amt||"1"})});
+    const data = await res.json();
+    // 313: 寫完即刻顯示數值 儲存成功，唔好經已寫過檢查，直接顯示，唔好停留喺舊句
+    // 350b: 入帳/支出唔顯示左上角
+    try{ stopButtonMarquee(); }catch(e){}
+    window._skipAutoWriteRow = true;
+    try{ cbMain(data); }catch(e){}
+    window._skipAutoWriteRow = false;
+    // 350: 隧道唔即刻寫，靠 refresh 寫 55 格；入帳/支出照舊寫 1 格
+    // 350b: 入帳/支出唔顯示左上角
+    hideTunnelSelector();
+  }catch(e){alert("傳送失敗:"+e.message); setBtn(false); window._autoPickUberAfter=false; window._autoPickNextAfter=null;}
+  amtEl.value="";
+})();
+}
+
+
+
+document.addEventListener('click', function(e){
+  // 253修復：出/收三格由 pick() 統一控制，避免第二下取消後又彈返，呢度唔再重複呼叫
+  return;
+});
+
+function setBottomFixed(on){ if(!on) hideBottomInput(); }
+
+function focusBottomInputNear(el){
+  let bar=document.getElementById('bottomBar');
+  if(!bar || !el) return;
+  let rect = el.getBoundingClientRect();
+  let top = window.scrollY + rect.bottom + 10;
+    let firstCard = document.querySelector('#gridIncome .card');
+  let left = 8;
+  let w = 200;
+  let h = 262;
+  if(firstCard){
+    let fr = firstCard.getBoundingClientRect();
+    left = window.scrollX + fr.left;
+    let gap = 8;
+    w = firstCard.offsetWidth * 3 + gap * 2;
+    h = firstCard.offsetHeight * 3 + gap * 2;
+  }
+  bar.style.top = top + 'px';
+  bar.style.left = left + 'px';
+  bar.style.width = w + 'px';
+  bar.style.height = 'auto';
+  bar.style.minHeight = '0px';
+  bar.style.maxHeight = 'none';
+  bar.style.overflow = 'visible';
+  bar.style.right = 'auto';
+  bar.style.display = 'flex';
+  bar.style.flexDirection = 'column';
+  let gap = 8;
+  let pad = 16;
+  let eachH = Math.floor((h - gap*2 - pad)/3);
+  let tagEl = bar.querySelector('#selectedTagDisplay') || bar.querySelector('.tag-box');
+  let amtEl = bar.querySelector('#amount') || bar.querySelector('.amt-box') || bar.querySelector('.amt-box input');
+  let amtBox = bar.querySelector('.amt-box');
+  let btnEl = bar.querySelector('#btnSend') || bar.querySelector('#sendBtn') || bar.querySelector('.btn');
+  if(tagEl) { tagEl.style.height = eachH + 'px'; tagEl.style.minHeight = eachH + 'px'; }
+  if(amtBox) { amtBox.style.height = eachH + 'px'; amtBox.style.minHeight = eachH + 'px'; }
+  if(amtEl && amtEl.tagName==='INPUT') { amtEl.style.height = eachH + 'px'; }
+  if(btnEl) { btnEl.style.height = eachH + 'px'; btnEl.style.minHeight = eachH + 'px'; }
+  setTimeout(()=>{
+    if(window._topupMode||window._transferMode) return;
+    let amt=document.getElementById('amount');
+    if(amt && !amt.disabled){ amt.focus(); amt.select && amt.select(); }
+  }, 150);
+}
+function hideBottomInput(){ try{ hideTopupSelector(); }catch(e){} try{ hideTransferSelector(); }catch(e){} try{ if(window._uberMode) hideUber(); }catch(e){} try{ if(window._incomeMode) hideIncome(); }catch(e){}
+  let bar=document.getElementById('bottomBar');
+  if(bar){ bar.style.display='none'; }
+}
+function focusBottomInput(){ let el = lastPickedId ? document.getElementById(lastPickedId) : null; if(el){ focusBottomInputNear(el); }else{ let bar=document.getElementById('bottomBar'); if(bar){ bar.style.display='flex'; } } }function calcPQRS(counts){
+  let ct = counts || {};
+  let P = (Number(ct["uber25蚊過海"]||0)+Number(ct["uber25蚊過九龍"]||0))*25 + Number(ct["uber8蚊"]||0)*8 + Number(ct["uber20蚊"]||0)*20 + Number(ct["uber28蚊"]||0)*28;
+  let R = (Number(ct["25蚊過海"]||0)+Number(ct["25蚊過九龍"]||0))*25 + Number(ct["8蚊"]||0)*8 + Number(ct["20蚊"]||0)*20 + Number(ct["28蚊"]||0)*28;
+  let Q = P + Number(ct["uber16蚊停車場"]||0)*16;
+  let S = P + R;
+  return {P: Math.round(P*100)/100, Q: Math.round(Q*100)/100, R: Math.round(R*100)/100, S: Math.round(S*100)/100};
+}
+// 352a: 周成個重新寫，好似紅色字公式方法咁，HTML 自己計
+// 周公式：今日 D = 昨日 D + 今日實收營業額，星期一昨日 D 當 0，星期一至日隔咗月都照計
+// 今日實收營業額 = 上面顯示嗰個，GrossTotal - R - 16蚊停車場 + uber雙旦
+function calcWeekly(counts, yesterdayD, dateStr){
+  try{
+    var dStr = dateStr || (document.getElementById("date") ? document.getElementById("date").value : "");
+    var isMonday = false;
+    try{
+      var parts = String(dStr||"").split("-");
+      if(parts.length===3){
+        var dt = new Date(2000+Number(parts[0]), Number(parts[1])-1, Number(parts[2]));
+        if(dt.getDay()===1) isMonday = true;
+      }
+    }catch(e){}
+    var yD = Number(yesterdayD||0);
+    if(isNaN(yD)) yD = 0;
+    if(isMonday) yD = 0;
+    var ct = counts || {};
+    var gross = 0;
+    try{ gross = calcTurnover(ct); }catch(e){ gross = 0; }
+    var R = 0;
+    try{ R = calcPQRS(ct).R; }catch(e){ R = 0; }
+    var parking16 = Number(ct["16蚊停車場"]||0)*16;
+    var shuangDan = Number(ct["uber雙旦"]||0)*25;
+    var todayTurnover = gross - R - parking16 + shuangDan;
+    return Math.round((yD + todayTurnover)*100)/100;
+  }catch(e){ return 0; }
+}
+// 352b: 月成個重新寫，好似紅色字公式方法咁，HTML 自己計
+// 月公式：今日 E = 昨日 E + 今日實收營業額，1號昨日 E 當 0，只計當月
+// 今日實收營業額 = 上面顯示嗰個，GrossTotal - R - 16蚊停車場 + uber雙旦
+function calcMonthly(counts, yesterdayE, dateStr){
+  try{
+    var dStr = dateStr || (document.getElementById("date") ? document.getElementById("date").value : "");
+    var isFirst = false;
+    try{
+      var parts = String(dStr||"").split("-");
+      if(parts.length===3){
+        var dt = new Date(2000+Number(parts[0]), Number(parts[1])-1, Number(parts[2]));
+        if(dt.getDate()===1) isFirst = true;
+      }
+    }catch(e){}
+    var yE = Number(yesterdayE||0);
+    if(isNaN(yE)) yE = 0;
+    if(isFirst) yE = 0;
+    var ct = counts || {};
+    var gross = 0;
+    try{ gross = calcTurnover(ct); }catch(e){ gross = 0; }
+    var R = 0;
+    try{ R = calcPQRS(ct).R; }catch(e){ R = 0; }
+    var parking16 = Number(ct["16蚊停車場"]||0)*16;
+    var shuangDan = Number(ct["uber雙旦"]||0)*25;
+    var todayTurnover = gross - R - parking16 + shuangDan;
+    return Math.round((yE + todayTurnover)*100)/100;
+  }catch(e){ return 0; }
+}
+// 352c: 租金 + 淨一齊寫，HTML 自己計，唔用 Apps Script 計數
+function getLatestRentFromList(list){
+  try{
+    var arr = list || window._l3 || [];
+    var latest = null;
+    for(var i=0;i<arr.length;i++){
+      if(arr[i] && arr[i].pay==="租金") latest = Number(arr[i].amt||0);
+    }
+    return latest;
+  }catch(e){ return null; }
+}
+function getTodayTurnoverForNet(counts){
+  try{
+    var ct = counts || {};
+    var gross = 0; try{ gross = calcTurnover(ct); }catch(e){ gross = 0; }
+    var R = 0; try{ R = calcPQRS(ct).R; }catch(e){ R = 0; }
+    var parking16 = Number(ct["16蚊停車場"]||0)*16;
+    var shuangDan = Number(ct["uber雙旦"]||0)*25;
+    return gross - R - parking16 + shuangDan;
+  }catch(e){ return 0; }
+}
+
+// 354b 新：HTML 畀名，個名叫「實收營業額」，傳去 Apps Script，Apps Script 唔計數，淨係去第 6 行搵同名欄頭 + 寫
+
+// 354b：一次過欄頭寫，全部靠名，Apps Script 唔計數，淨係第 6 行搵欄頭 + 寫
+// 淨公式：今日 F = 昨日 F + 今日營業額 - 今日租金 AW - 今日氣錢 BD - 今日扣租 BA，1號昨日 F 當 0，只計當月
+function calcNet(counts, yesterdayF, dateStr, todayRent){
+  try{
+    var dStr = dateStr || (document.getElementById("date") ? document.getElementById("date").value : "");
+    var isFirst = false;
+    try{
+      var parts = String(dStr||"").split("-");
+      if(parts.length===3){
+        var dt = new Date(2000+Number(parts[0]), Number(parts[1])-1, Number(parts[2]));
+        if(dt.getDate()===1) isFirst = true;
+      }
+    }catch(e){}
+    var yF = Number(yesterdayF||0);
+    if(isNaN(yF)) yF = 0;
+    if(isFirst) yF = 0;
+    var turnover = getTodayTurnoverForNet(counts);
+    var rent = Number(todayRent||0); if(isNaN(rent)) rent = 0;
+    var gas = Number((counts||{})["氣錢"]||0); if(isNaN(gas)) gas = 0;
+    var deductRent = Number((counts||{})["扣租"]||0); if(isNaN(deductRent)) deductRent = 0;
+    return Math.round((yF + turnover - rent - gas - deductRent)*100)/100;
+  }catch(e){ return 0; }
+}
+// T 公式：今日 AV = 昨日 AV + 今日 AU(S) - 今日 AY(易通行交欠款)
+function calcT(counts, yesterdayT){
+  let s = 0;
+  try{ s = calcPQRS(counts).S; }catch(e){}
+  let y = Number(yesterdayT||0);
+  if(isNaN(y)) y = 0;
+  let ay = Number((counts||{})["易通行交欠款"]||0);
+  if(isNaN(ay)) ay = 0;
+  return Math.round((y + s - ay)*100)/100;
+}
+// 351a: 一次過攞埋尋日數，刪咗舊嗰段第二次問尋日數嘅程式，唔再問第二次。尋日 AV 由第一次回應 r.yesterdayT 俾埋。
+function writeStatusTime(){let n=new Date();let p=v=>String(v).padStart(2,"0");return p(n.getHours())+":"+p(n.getMinutes())+":"+p(n.getSeconds());}
+function setWriteStatus(line1, line2, color){try{let a=document.getElementById("writeStatusLine1");let b=document.getElementById("writeStatusLine2");let box=document.getElementById("writeStatus");if(a){a.textContent=line1;if(color)a.style.color=color;}if(b)b.textContent=line2;if(box){if(line1 && line1.indexOf("儲存緊")!==-1) box.classList.add("saving"); else box.classList.remove("saving");}}catch(e){}}
+function startButtonMarquee(){try{let ids=[];if(window.lastPickedId) ids.push(window.lastPickedId);if(typeof lastPickedId!=="undefined" && lastPickedId) ids.push(lastPickedId);if(window._tunnelPick) ids.push("tunnelBtn-"+window._tunnelPick);if(window._tunnelSecondPick) ids.push("tunnelBtn-"+window._tunnelSecondPick);if(window._tunnelShuangDan) ids.push("tunnelBtn-uber雙旦");ids.forEach(function(id){let el=document.getElementById(id);if(el) el.classList.add("saving");});}catch(e){}}
+function stopButtonMarquee(){try{document.querySelectorAll(".card.saving, button[id^=\"tunnelBtn-\"].saving").forEach(function(el){el.classList.remove("saving");});}catch(e){}}
+function shortPayName(p){try{if(!p) return p;let s=String(p);if(s.indexOf("---")!==-1){let parts=s.split("---");if(parts[0]==="泊車") return "泊車"; return parts[0]+parts[1];}return s;}catch(e){return p;}}
+// 包住原本嘅 cbMain，唔改 cbMain 入面任何嘢，只係喺佢跑完之後加多一個自動寫成行
+initDate();initGrid();load();
+</script>
+<div id="updateLock">Update 緊…<br><span style="font-size:14px;font-weight:700">讀緊合併database，寫緊工作2026，唔好撳其他掣</span></div>
+<div id="updateBox"><div class="ubox"><h3 id="updateBoxTitle">Update</h3><p id="updateBoxMsg"></p><button type="button" id="updateBoxYes" class="u-yes" onclick="onUpdateYes()">Yes</button><button type="button" id="updateBoxNo" class="u-no" onclick="onUpdateNo()">No</button><button type="button" id="updateBoxOk" class="u-ok" style="display:none" onclick="onUpdateOk()">確定</button></div></div>
+</body></html>
